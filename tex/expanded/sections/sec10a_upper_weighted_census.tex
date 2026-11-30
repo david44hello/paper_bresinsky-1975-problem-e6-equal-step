@@ -1,0 +1,95 @@
+\section{Third Extension: Mirror Upper-Weighted Step Family ($g_1 - g_0 = g_3 - g_2 = D g_5 - g_4 = \delta$)}\label{sec:upper_weighted}
+
+We now analyze the complementary one-weighted-pair deformation in which the integer weight $D \ge 1$ sits on the \emph{upper} generator of the third pair:
+\begin{equation}\label{eq:uw_step}
+g_1 - g_0 \;=\; g_3 - g_2 \;=\; D g_5 - g_4 \;=\; \delta \;>\; 0 \qquad (D \ge 1),
+\end{equation}
+with the three weighted four-sum identities
+\begin{equation}\label{eq:uw_foursum}
+g_0 + g_3 = g_1 + g_2, \qquad g_0 + D g_5 = g_1 + g_4, \qquad g_2 + D g_5 = g_3 + g_4.
+\end{equation}
+Exchanging the two ordinary pairs $\{0, 1\} \leftrightarrow \{2, 3\}$ (denoted $\sigma$) preserves~\eqref{eq:uw_step}. Because the weighted generator $g_5$ is now an \emph{upper} generator, the upper box partition on $\SUP = \langle g_1, g_3, g_5 \rangle$ is exact and single-slice, whereas the lower box partition on $\SDN = \langle g_0, g_2, g_4 \rangle$ splits into $D$ slices indexed by $r \in \{0, \dots, D - 1\}$ via remainder $r g_5$. A sharper joint count for a regular matched pair against its four-vertex and three-vertex opposite components improves the linear coefficient by $1$ and the constant by $3$ compared with Theorem~\ref{thm:lower_weighted}.
+
+\begin{theorem}[Linear Bound for the Mirror Upper-Weighted Family]\label{thm:upper_weighted}
+Let $H = \langle g_0, g_1, g_2, g_3, g_4, g_5 \rangle$ be any symmetric $6$-generated numerical semigroup satisfying~\eqref{eq:uw_step} for an integer $D \ge 1$. Let $M_3(H)$ be the number of Betti elements with partition $\{0, 1\} \mid \{2, 3\} \mid \{4, 5\}$ and $K_{\max}(H)$ the maximum length of a contiguous step-$\delta$ two-pair walk across $\{0, 1\} \mid \{2, 3\}$, $\{0, 1\} \mid \{4, 5\}$, and $\{2, 3\} \mid \{4, 5\}$ (or $0$ if none exist). Then:
+\begin{enumerate}
+\item \textup{(Tightened 85-slot census)} $\rho(H) \le (36 D + 101) + 54 K_{\max}(H) + 2 M_3(H)$.
+\item \textup{($D$-independent three-pair cap)} $M_3(H) \le 8$.
+\item \textup{($D$-independent two-pair walk caps)} Every two-pair walk with a \textup{C}-stop satisfies $K \le 1$; every \textup{BB} walk satisfies $K \le 2$; every \textup{AB} walk satisfies $K \le 3$; every \textup{AA} walk satisfies $K \le 4$; and every \textup{BA} walk satisfies $K \le 3$ on $\{0, 1\} \mid \{2, 3\}$ and $K \le 4$ on $\{0, 1\} \mid \{4, 5\}$ and $\{2, 3\} \mid \{4, 5\}$. Thus $K_{\max}(H) \le 4$.
+\item \textup{(Global linear bound)} Consequently,
+\[
+\rho(H) \;\le\; 36 D + 101 + 54 \cdot 4 + 2 \cdot 8 \;=\; 36 D + 333.
+\]
+Moreover, walk lengths $K_{\mathrm{BB}} = 2$ (sharp) and $K_{\mathrm{BA}} = 3$ on $\{0, 1\} \mid \{4, 5\}$ are attained for infinitely many integers $D \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Mirror Box Duality, Universal No-Wrap, and the Tightened 85-Slot Census}\label{subsec:uw_census}
+
+\begin{proposition}[Mirror Box Duality, Unwrappedness, and Exterior Continuity]\label{prop:uw_prelim}
+Assume~\eqref{eq:uw_step}.
+\begin{enumerate}
+\item \textup{(Single-slice UP vs.\ $D$-slice DOWN)} Setting $\IUP := \{x \in \N^3 : x \cdot (g_1, g_3, g_5) + \delta \in H\}$ and $\IDN := \{x \in \N^3 : x \cdot (g_0, g_2, g_4) - \delta \in H\}$, we have exact disjoint partitions
+\[
+\N^3 = \IUP \sqcup \bigcup_{P \in \ZUP(F - \delta)} [0, P], \qquad
+\N^3 = \IDN \sqcup \bigcup_{r=0}^{D-1} \bigcup_{Q \in \ZDN(F + \delta - r g_5)} [0, Q].
+\]
+\item \textup{(Binary boundaries and zero $X$-jumps for $K \ge 2$)} Every Betti element having $\{0, 1\}$, $\{2, 3\}$, or $\{4, 5\}$ as an isolated component is unwrapped on that pair. Along every contiguous two-pair walk $h_1, \dots, h_K$ ($K \ge 2$), every occupied pair and every exterior dual ($X_r := F - h_r + g_0 + g_3 \in S_{45}$ on $\{0, 1\} \mid \{2, 3\}$, and $Y_r := F - h_r + g_0 + g_5 \in S_{23}$ on $\{0, 1\} \mid \{4, 5\}$) stays strictly inside both binary upper boundaries ($\le c_{pq} - 2$ and $\le c_{qp} - 2$). Hence every two-pair walk of length $K \ge 2$ is jump-free, with linear exterior increments $(+1, -D)$ on $\{0, 1\} \mid \{2, 3\}$ and $(+1, -1)$ on $\{0, 1\} \mid \{4, 5\}$ and $\{2, 3\} \mid \{4, 5\}$.
+\item \textup{(Walk-count collapse)} In each of the three two-pair slots, the Betti elements partition into at most $3$ same-orientation chains of whole maximal contiguous walks (each chain on a single step-$\delta$ line and carrying at most $3$ walks, with at most $2$ bottom-\textup{A}-stopped), contributing at most $27 K_{\max}(H)$ to $\rho(H)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Exact mirror of Proposition~\ref{prop:lw_box}: $W_{\mathrm{UP}}(x) + g_0, W_{\mathrm{UP}}(x) + g_2, W_{\mathrm{UP}}(x) + g_4 \in H$ excludes $g_0, g_2, g_4$ from $F - W_{\mathrm{UP}}(x)$ (single-slice $\ZUP(F - \delta)$), whereas $W_{\mathrm{DN}}(x) + g_1, W_{\mathrm{DN}}(x) + g_3, W_{\mathrm{DN}}(x) + D g_5 \in H$ excludes $g_1, g_3, D g_5$ from $F - W_{\mathrm{DN}}(x)$ ($D$-slice $\ZDN(F + \delta - r g_5)$).
+
+(2)~By the binary residue principle (Proposition~\ref{prop:lw_nowrap}(1) applied to~\eqref{eq:uw_step}), a protected boundary $z = f + m$ ($m \in S \setminus \{0\}$) forces $F = f$ on $\{4, 5\}$ (since all four outside generators are ordinary and can be raised or lowered by $\delta$) and $F = f + t g_5$ ($0 \le t < D$) on $\{0, 1\}$ or $\{2, 3\}$. On $\{4, 5\}$: any wrap or occupied boundary $h = f + m$ gives $F = f$, whence $F - (h - g_4 - g_j)$ or $F - (h - g_5 - g_0)$ decomposes a minimal generator; on an exterior $X_r \in S_{45}$ we have $X_r \le F$ (as $2 h_r \ge (g_0 + g_1) + (g_2 + g_3) = 2(g_0 + g_3)$), contradicting $X_r = f + m > F$. On $\{0, 1\}$ (symmetrically $\{2, 3\}$): a wrap $h = f + g_0 + g_1 + u$ gives $Z := F - (h - g_0 - g_5) = (t + 1) g_5 - g_1 - u \in H$, yielding $g_4 = D g_5 - \delta = (D - t - 1) g_5 + Z + g_0 + u$ (contradicting minimal $g_4$); on an exterior $Y_r \in S_{23}$ along $\{0, 1\} \mid \{4, 5\}$ ($K \ge 2$), $Y_r = f + m$ gives $(t + 1) g_5 = (h_r - g_0) + m$, which substitutes into $h_K = e_K g_4 + f_K g_5$ (since $f_K \ge 1 + (K - 1) D \ge D + 1 > t + 1$) to introduce $\{g_2, g_3\}$; and on an occupied $\{0, 1\}$ pair with $K \ge 2$, $h_r = f + (l + 1) p$ ($p \in \{g_0, g_1\}$) similarly substitutes into $h_K$ (on $\{0, 1\} \mid \{4, 5\}$) or into $X_r$ / $X_{K-1}$ (on $\{0, 1\} \mid \{2, 3\}$, where $\eta_i \ge D > t$ for $i < K$) to contradict purity or minimality. Strict interiority on both binary coordinates precludes every nonzero period adjustment, making every $K \ge 2$ walk jump-free.
+
+(3)~On the ordinary slot $\{0, 1\} \mid \{2, 3\}$, Lemmas~\ref{lem:walklock}--\ref{lem:gaplock_dn} transfer directly (as in Proposition~\ref{prop:lw_3line}, using $g_1 - g_0 = g_3 - g_2 = \delta > 0$ and unwrappedness from~(2)). Fix now the weighted slot $\{0, 1\} \mid \{4, 5\}$ ($D g_5 - g_4 = \delta > 0$; slot $\{2, 3\} \mid \{4, 5\}$ follows by $\sigma$). Throughout, ``mixed'' means using generators from both $\{0, 1\}$ and $\{4, 5\}$, which is impossible at any degree in $\{0, 1\} \mid \{4, 5\}$.
+\begin{itemize}
+\item \emph{Step 1 (Same-orientation walk-lock):} Let $h = a g_0 + b g_1 = c g_4 + d g_5$ and $h' = a' g_0 + b' g_1 = c' g_4 + d' g_5$ satisfy $a > a' \ge 1$, $b < b'$, $c > c' \ge 1$, $d < d'$, and put $k_1 := a - a'$, $k_2 := b' - b$, $m_1 := c - c'$, $m_2 := d' - d \ge 1$. Then $h' - h = (k_2 - k_1) g_0 + k_2\delta = (m_2 - D m_1) g_5 + m_1\delta$.
+  \begin{enumerate}
+  \item[(i)] $k_2 > k_1$ and $m_2 > D m_1$: if $k_1 \le c$, then $h' = (h + k_1\delta) + (k_2 - k_1) g_1$ is mixed; if $m_1 \le a$, then $h' = (h + m_1\delta) + (m_2 - D m_1) g_5$ is mixed; otherwise $a > k_1 > c > m_1 > a$, impossible.
+  \item[(ii)] $k_2 < k_1$ and $m_2 < D m_1$: if $m_1 \le b'$, then $h = (h' - m_1\delta) + (D m_1 - m_2) g_5$ is mixed; if $D k_2 \le d'$, then $h = (h' - k_2\delta) + (k_1 - k_2) g_0$ is mixed; otherwise $m_1 > b' > k_2$, $D k_2 > d' > m_2$, and $(k_1 - k_2) g_0 = (m_1 - k_2) g_4 + (D k_2 - m_2) g_5$ substitutes into $h$ (since $k_1 - k_2 < a$), mixing $h$.
+  \item[(iii)] $k_2 \ge k_1$ and $m_2 \le D m_1$, not both equal: then $(m_1 - k_2)\delta = (k_2 - k_1) g_0 + (D m_1 - m_2) g_5 > 0$ gives $m_1 > k_2$ and $(m_2 - D k_2) g_5 = (m_1 - k_2) g_4 + (k_2 - k_1) g_0$ with $0 < m_2 - D k_2 < d'$, which substitutes into $h'$ to mix $h'$ (if $k_2 > k_1$) or contradict uniqueness of $(c', d')$ (if $k_2 = k_1$).
+  \item[(iv)] $k_2 \le k_1$ and $m_2 \ge D m_1$, not both equal: then $k_2 > m_1$ and $(k_2 - m_1) g_1 = (k_1 - m_1) g_0 + (m_2 - D m_1) g_5$ with $0 < k_2 - m_1 < b'$, substituting into $h'$ to mix $h'$ (if $m_2 > D m_1$) or contradict uniqueness of $(a', b')$ (if $m_2 = D m_1$).
+  \end{enumerate}
+  Hence $k_1 = k_2 = m_1 =: k$, $m_2 = D k$, and $h' - h = k\delta$.
+\item \emph{Step 2 (Opposite-orientation bound of $3$):} Let $a_i < a_j$, $b_i > b_j$, $c_i > c_j$, $d_i < d_j$, and set $A := a_j - a_i$, $B := b_i - b_j$, $C := c_i - c_j$, $E := d_j - d_i \ge 1$. Equating $h_j - h_i$ yields $(A - B) g_0 + (C D - E) g_5 = (B + C)\delta > 0$, giving three cases: Case~1 ($A > B, C D > E$), Case~2 ($A > B, C D \le E$), and Case~3 ($A \le B, C D > E$). Whenever $A > B$, we have $D B > d_i$ (else $h_j = (h_i - B\delta) + (A - B) g_0$ is mixed). Whenever $C D > E$, putting $e := \lceil E / D \rceil \in [1, C]$, we have $e > b_j$, hence $E > D b_j$ (else $h_i = (h_j - e\delta) + (C - e) g_4 + (e D - E) g_5$ is mixed). In Case~2, for every later $h_k$ ($a_k > a_j$), $(A + C) g_0 = (E - C D) g_5 + (B + C) g_1$ forces $A + C > a_k$, so $C > a_k - a_j = A_{jk}$. In Case~3, for every earlier $h_\ell$ ($c_\ell > c_i$), $(B + C) g_4 = (B - A) g_0 + (B D + E) g_5$ forces $B + C > c_\ell$, so $B > c_\ell - c_i = C_{\ell i}$. On any opposite-orientation triple $(h_1, h_2, h_3)$, eight of the nine pairs $(\text{case}(1, 2), \text{case}(2, 3))$ fail immediately:
+  $(1, 1), (1, 2), (3, 1), (3, 2)$ give $E_{12} > D b_2 > D B_{23} > d_2 > E_{12}$;
+  $(2, 1), (2, 2)$ give $C_{12} > A_{23} > B_{23} > d_2 / D > E_{12} / D$ against $C_{12} D \le E_{12}$;
+  $(1, 3), (3, 3)$ give $E_{12} > D b_2 > D B_{23} > D C_{12}$ against $C_{12} D > E_{12}$.
+  Only $(2, 3)$ survives, so antichains have size at most $3$. By Step~1 and Dilworth's theorem (as in Lemma~\ref{lem:opp3}), every slot partitions into at most $3$ same-orientation chains of whole maximal contiguous walks, each on a single step-$\delta$ line.
+\item \emph{Step 3 ($\le 3$ walks per chain, $\le 2$ bottom-\textup{A}-stopped):} Setting $x_i := g_{5 - i}$ and $\tau_{\mathrm{rev}} := -\delta$ transforms~\eqref{eq:uw_step} into $x_1 - D x_0 = x_3 - x_2 = x_5 - x_4 = \tau_{\mathrm{rev}}$; Step~3 of Proposition~\ref{prop:lw_3line} uses only positivity of generators, unwrappedness, and the signed four-sum identities (never $\tau_{\mathrm{rev}} > 0$), so reversing the walk exchanges top and bottom ends and gives at most $2$ bottom-\textup{A}-stopped walks and at most $3$ walks per chain, contributing $\le 27 K_{\max}(H)$ across all three slots. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Tightened 85-Slot Census ($\rho(H) \le 36 D + 101 + 54 K_{\max}(H) + 2 M_3(H)$)]\label{prop:uw_census}
+Under~\eqref{eq:uw_step}, $\rho(H) \le (36 D + 101) + 54 K_{\max}(H) + 2 M_3(H)$.
+\end{proposition}
+
+\begin{proof}
+Set $x_i := g_{5 - i}$ ($0 \le i \le 5$) and $\tau_{\mathrm{rev}} := -\delta$ throughout this census proof, so that $x_1 - D x_0 = x_3 - x_2 = x_5 - x_4 = \tau_{\mathrm{rev}}$ and $D x_0 + x_3 = x_1 + x_2$, $D x_0 + x_5 = x_1 + x_4$, $x_2 + x_5 = x_3 + x_4$. Singletons contribute $\le 12$ and the at most $3$ singleton-free special sums $\{x_1 + x_2, x_1 + x_4, x_2 + x_5\}$ contribute $\le 6$ (total $18$). Outside these, the forbidden isolated edges are $F_{\mathrm{bad}} = \{(1, 2), (1, 4), (2, 5), (3, 4)\}$ and the admissible partition counts across $(2, 2, 2), (2, 2), (2, 3), (3, 3), (2, 4)$ are again $6 + 24 + 37 + 7 + 11 = 85$ (Lemma~\ref{lem:lw_4of6}). Let $\tau_x$ swap $(2, 3) \leftrightarrow (4, 5)$ in $x$-labels.
+
+\begin{itemize}
+\item \emph{First $50$ slots ($\Delta\rho \le 3D + 4$):} The $44$ unified witness slots around $(0, 3)$, $(0, 5)$, and $(2, 5)$ obey the exact sign-checked witness bounds of Proposition~\ref{prop:lw_census} Group~1 (using $W_{ij} := F - h + x_i + x_j$: edge $(0, 2)$ forbids $W_{03} - \tau_{\mathrm{rev}}$, edge $(1, 3)$ forbids $W_{03} + (D - 1) x_0 + \tau_{\mathrm{rev}}$; edge $(2, 4)$ forbids $W_{25} - \tau_{\mathrm{rev}}$, edge $(3, 5)$ forbids $W_{25} + \tau_{\mathrm{rev}}$ leaving $0 \le a \le D - 1$), giving $\Delta\rho \le D + 6$. The $6$ isolated $\{0, 3\}$ or $\{0, 5\}$ $(2, 2)$ slots satisfy $h = a x_0 + b x_3$ with $1 \le a \le D - 1$ (else $D x_0 + x_3 = x_1 + x_2$ creates forbidden edge $(1, 2)$), giving $\Delta\rho \le 2D - 2$.
+\item \emph{Next $24$ two-per-slice antichain slots ($\Delta\rho \le 22 D + 14$):} The two-element-per-slice lemma of Proposition~\ref{prop:lw_census} Group~3 depends only on the algebraic sign of $C \in \{x_5, x_4, D x_0\}$ and $R \in \{0, r_0 x_0\}$ ($0 \le r_0 < D$), yielding the identical $9$-row $\tau_x$-paired table totaling $(10 D + 6) + (12 D + 8) = 22 D + 14$.
+\item \emph{Tightened $7$-slot group: the $3$ pair-quadruple slots together with the $4$ adjoining pair-triple slots ($\Delta\rho \le 11 D + 65 + 27 K_{\max}(H)$):}
+\begin{enumerate}
+\item \emph{Weighted pair-quadruple $\{0, 1\} \mid \{2, 3, 4, 5\} \setminus \{x_2 + x_5\}$ (i.e.\ $\{4, 5\} \mid \{0, 1, 2, 3\} \setminus \{g_0 + g_3\}$ in original $g$-labels):} Write $h = a x_0 + b x_1$ (unwrapped) and discard $\le D + 1$ elements with $b = 1$ or $a \le D$. For $b \ge 2, a \ge D + 1$, the twin duals $H^*(h) := F - h + x_0 + x_2 + x_5$ and $H_*(h) := H^*(h) + \tau_{\mathrm{rev}}$ have zero $\{2, 3\}$--$\{4, 5\}$ cross-edges; exhausting $(e_{35}, e_{25}, e_{24})$ discards $\le 1 + 1 + 4 = 6$ pure-power hits and injects all remaining elements via the $3$-way split into $\mathcal{B}_{23;45}$ ($\le 9 K_{\max}(H) + 6$ by Proposition~\ref{prop:uw_prelim}(3)), giving $\le D + 13 + 9 K_{\max}(H)$.
+\item \emph{Regular pair $\{2, 3\}$ jointly against all three opposite components $\{0, 1, 4, 5\} \setminus \{x_1 + x_4\}$, $\{0, 1, 5\}$, and $\{0, 4, 5\}$ (and $\tau_x$-mirror; $\le 5 D + 26 + 9 K_{\max}(H)$ each):} Let $\mathcal{B}$ be the pure two-pair set $\{0, 1\} \mid \{4, 5\}$ in $x$-labels, and set $T(h) := F - h + x_0 + x_2 + x_5$ and $U(h) := T(h) + \tau_{\mathrm{rev}}$. Because $T$ is injective and $\mathcal{B}$ consists of at most $9$ contiguous walks (Proposition~\ref{prop:uw_prelim}(3)), the union $\mathcal{B} \cup (\mathcal{B} - \tau_{\mathrm{rev}})$ has cardinality at most $9 K_{\max}(H) + 9$ (each walk adds at most $1$ shifted element). Hence across all three slots \emph{combined}, at most $9 K_{\max}(H) + 9$ degrees have $T(h) \in \mathcal{B}$ or $U(h) \in \mathcal{B}$. It remains to bound the exceptions:
+\begin{itemize}
+\item On $\{2, 3\} \mid \{0, 1, 4, 5\} \setminus \{x_1 + x_4\}$: discarding $\le 2$ with $c = 1$ or $d = 1$ in $h = c x_2 + d x_3$, $\le D - 1$ with $v_0 \le D - 2$ in $X_{25}(h) := F - h + x_2 + x_5 = v_0 x_0 + v_1 x_1 \in S_{01}$, $\le D - 1$ in edge-pattern $(0, 1, 0)$, and $\le 1 + 1 + 4 = 6$ pure-power hits gives $\le 2D + 6$ exceptions.
+\item On $\{2, 3\} \mid \{0, 1, 5\}$ and $\{2, 3\} \mid \{0, 4, 5\}$: if only edge $(0, 5)$ occurs among the three edges $(0, 5), (1, 5), (0, 4)$, then $h = \alpha x_0 + \beta x_5$ with $1 \le \alpha \le D - 1$ contributes $\le D - 1$ across \emph{both} slots combined; if only $(1, 5)$ occurs in $\{2, 3\} \mid \{0, 1, 5\}$, the two-per-slice lemma with $(x_1, x_5, x_3)$ and $C = x_4$ gives $\le 2D$; if only $(0, 4)$ occurs in $\{2, 3\} \mid \{0, 4, 5\}$, the two-per-slice lemma with $(x_4, x_0, x_2)$ and $C = x_0 + x_5$ ($R = 0$) gives $\le 2$. When both designated edges occur in either slot, discarding $\le 3$ elements with $c \le 2$ or $d = 1$ makes all four $\{0, 1\}$--$\{4, 5\}$ cross-edges vanish in $T$ and $U$, and excludes $2, 3$ from $U$ (on $\{0, 1, 5\}$) or $T$ (on $\{0, 4, 5\}$), leaving at most $2$ pure-power exceptions per slot ($2(3 + 2) = 10$ total).
+\end{itemize}
+Summing the regular group gives $(9 K_{\max} + 9) + (2D + 6) + (D - 1) + 2D + 2 + 10 = 5 D + 26 + 9 K_{\max}(H)$. Doubling for $\tau_x$ and adding the weighted slot yields $11 D + 65 + 27 K_{\max}(H)$.
+\end{enumerate}
+\item \emph{Remaining $4$ slots ($3$ two-pair slots and $1$ three-pair slot):} Contribute $\le 27 K_{\max}(H) + 2 M_3(H)$.
+\end{itemize}
+Summing all rows:
+\[
+\rho(H) \;\le\; 18 + (D + 6) + (2D - 2) + (22 D + 14) + (11 D + 65 + 27 K_{\max}) + 27 K_{\max} + 2 M_3
+\]
+\[
+\;=\; (36 D + 101) + 54 K_{\max}(H) + 2 M_3(H). \qedhere
+\]
+\end{proof}

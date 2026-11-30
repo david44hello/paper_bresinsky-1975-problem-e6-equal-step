@@ -1,0 +1,173 @@
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  scale=0.89, transform shape,
+  box/.style={draw=black!65, rounded corners=2.5pt, inner sep=2.5pt, align=center},
+  hdr/.style={font=\footnotesize\bfseries, align=center}
+]
+\definecolor{knownGreen}{RGB}{176,220,178}
+\definecolor{newGreen}{RGB}{34,122,68}
+\definecolor{midGreen}{RGB}{98,176,118}
+\definecolor{partialAmber}{RGB}{246,214,132}
+\definecolor{failRed}{RGB}{192,52,46}
+\definecolor{openGrey}{RGB}{224,226,230}
+\definecolor{accentBlue}{RGB}{44,98,162}
+
+\node[fill=knownGreen, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg1) at (0.0, 20.62) {};
+\node[right=4pt of lg1, anchor=west] {Previously known};
+\node[fill=newGreen, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg2) at (4.35, 20.62) {};
+\node[right=4pt of lg2, anchor=west] {Full bound $\le 249$ (Secs.~\ref*{sec:prelim}--\ref*{sec:divisor_red})};
+\node[fill=midGreen, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg3) at (10.10, 20.62) {};
+\node[right=4pt of lg3, anchor=west] {Linear in $D$ (Secs.~\ref*{sec:lower_weighted}--\ref*{sec:upper_weighted})};
+
+\node[fill=partialAmber, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg4) at (0.0, 20.08) {};
+\node[right=4pt of lg4, anchor=west] {Partial / paired-slot (Sec.~\ref*{sec:general_4sum})};
+\node[fill=failRed, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg5) at (5.85, 20.08) {};
+\node[right=4pt of lg5, anchor=west] {Fails ($S(e) = \infty$)};
+\node[fill=openGrey, draw=black!50, minimum width=0.40cm, minimum height=0.25cm] (lg6) at (10.10, 20.08) {};
+\node[right=4pt of lg6, anchor=west] {Open};
+
+\node[hdr, anchor=west] at (-0.25, 19.34) {(a) Before and after on Bresinsky's problem (1975) across embedding dimensions $e$};
+
+\node[font=\footnotesize\bfseries, anchor=east, text=black!75] at (0.95, 18.36) {Before};
+\node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.06cm] at (1.72, 18.36) {\textbf{$e = 3$}\\[-1pt]{\scriptsize $S(3) = 2$}};
+\node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.06cm] at (3.20, 18.36) {\textbf{$e = 4$}\\[-1pt]{\scriptsize $S(4) = 5$}};
+\node[box, fill=knownGreen, minimum width=2.12cm, minimum height=1.06cm] at (5.06, 18.36) {\textbf{$e = 5$}\\[-1pt]{\scriptsize $S(5) \le 60$~\cite{GoelFocused}}\\[-1pt]{\scriptsize ($\le 41$~\cite{GoelExp})}};
+\node[box, fill=openGrey, draw=black!70, minimum width=4.36cm, minimum height=1.06cm] (b_e6) at (8.42, 18.36) {\textbf{$e = 6$: Open}\\[-1pt]{\scriptsize no uniform bound for $3$ pairs}};
+\node[box, fill=openGrey, minimum width=1.18cm, minimum height=1.06cm] at (11.31, 18.36) {\textbf{$e = 7$}\\[-1pt]{\scriptsize Open}};
+\node[box, fill=failRed, text=white, minimum width=2.24cm, minimum height=1.06cm] at (13.14, 18.36) {\textbf{$e \ge 8$}\\[-1pt]{\scriptsize $S(e) = \infty$~\hypersetup{citecolor=white}\cite{GoelFocused}}};
+
+\node[font=\footnotesize\bfseries, anchor=east, text=newGreen!90!black] at (0.95, 16.78) {After};
+\node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.22cm] at (1.72, 16.78) {\textbf{$e = 3$}\\[-1pt]{\scriptsize $S(3) = 2$}};
+\node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.22cm] at (3.20, 16.78) {\textbf{$e = 4$}\\[-1pt]{\scriptsize $S(4) = 5$}};
+\node[box, fill=knownGreen, minimum width=2.12cm, minimum height=1.22cm] at (5.06, 16.78) {\textbf{$e = 5$}\\[-1pt]{\scriptsize $S(5) \le 60$~\cite{GoelFocused}}\\[-1pt]{\scriptsize ($\le 41$~\cite{GoelExp})}};
+
+\begin{scope}
+  \clip[rounded corners=2.5pt] (6.24, 16.10) rectangle (10.60, 17.46);
+  \fill[openGrey] (6.24, 16.96) rectangle (10.60, 17.46);
+  \fill[newGreen] (6.24, 16.10) rectangle (10.60, 16.96);
+\end{scope}
+\draw[draw=black!85, line width=1.1pt, rounded corners=2.5pt] (6.24, 16.10) rectangle (10.60, 17.46);
+\draw[black!55, line width=0.5pt] (6.24, 16.96) -- (10.60, 16.96);
+\node[font=\scriptsize\bfseries, text=black!85] at (8.42, 17.21) {$e = 6$: general case open};
+\node[font=\scriptsize\bfseries, text=white, align=center] at (8.42, 16.53) {$3$ equal-step pairs: $\rho \le 249$\\[-1pt]{\scriptsize (Theorem~\ref*{thm:main})}};
+
+\node[box, fill=openGrey, minimum width=1.18cm, minimum height=1.22cm] at (11.31, 16.78) {\textbf{$e = 7$}\\[-1pt]{\scriptsize Open}};
+\node[box, fill=failRed, text=white, minimum width=2.24cm, minimum height=1.22cm] at (13.14, 16.78) {\textbf{$e \ge 8$}\\[-1pt]{\scriptsize $S(e) = \infty$~\hypersetup{citecolor=white}\cite{GoelFocused}}};
+
+\draw[->, >=stealth, line width=1.2pt, newGreen] (8.42, 17.80) -- (8.42, 17.42);
+
+\node[hdr, anchor=west] at (-0.25, 15.66) {(b) Why three equal-step pairs ($e = 6$) cannot diverge like four pairs ($e = 8$), and where they sit in $e = 6$};
+
+\node[box, fill=openGrey, draw=black!60, minimum width=14.50cm, minimum height=0.56cm, anchor=south west] at (0.05, 14.78) {};
+\node[font=\scriptsize, align=center, text=black!85] at (7.30, 15.06) {\textbf{Before:} four pairs ($e = 8$) diverge~\cite{GoelFocused,GoelExp}; no uniform bound on $\rho(H)$ was known for the $e = 6$ families below};
+\draw[->, >=stealth, line width=1.1pt, newGreen] (3.575, 14.74) -- (3.575, 14.16);
+\draw[->, >=stealth, line width=1.1pt, newGreen] (10.975, 14.74) -- (10.975, 14.16);
+\node[font=\scriptsize\bfseries, text=newGreen!90!black, anchor=west] at (3.72, 14.45) {After: why $3$ pairs stop};
+\node[font=\scriptsize\bfseries, text=newGreen!90!black, anchor=west] at (11.12, 14.45) {After: nested $e = 6$ map};
+
+\begin{scope}[shift={(0.05, 8.20)}]
+  \node[box, fill=failRed!10, draw=failRed!80, line width=0.9pt, minimum width=7.05cm, minimum height=2.76cm, anchor=south west] at (0, 3.12) {};
+  \node[font=\footnotesize\bfseries, text=failRed!90!black, anchor=north west] at (0.20, 5.76) {Four equal-step pairs ($e = 8$, $H_8(m)$~\cite{GoelFocused,GoelExp})};
+  \node[font=\scriptsize, align=flush left, text width=6.60cm, anchor=north west, text=black!88] at (0.20, 5.22) {
+    The four odd-indexed generators $g_1, g_3, g_5, g_7$ admit a balanced two-against-two equation ($g_3 + g_5 = g_1 + g_7$):\\[3pt]
+    $\bullet$ Repeating it creates arbitrarily long runs of Betti elements;\\[1.5pt]
+    $\bullet$ Result: $\rho(H_8(m)) = 10m + 9 \to \infty$ (so $S(8) = \infty$).
+  };
+
+  \node[box, fill=newGreen!12, draw=newGreen, line width=1.1pt, minimum width=7.05cm, minimum height=2.92cm, anchor=south west] at (0, -0.02) {};
+  \node[font=\footnotesize\bfseries, text=newGreen!90!black, anchor=north west] at (0.20, 2.78) {Three equal-step pairs ($e = 6$, Secs.~\ref*{sec:prelim}--\ref*{sec:AA})};
+  \node[font=\scriptsize, align=flush left, text width=6.60cm, anchor=north west, text=black!88] at (0.20, 2.24) {
+    Among three odd-indexed generators $g_1, g_3, g_5$, every minimal equation isolates one generator on one side:\\[3pt]
+    $\bullet$ No $2$-vs-$2$ step; runs hit boundary barriers in $\le 3$ terms;\\[1.5pt]
+    $\bullet$ Sharp $K_{\max} \le 3$, $M_3 \le 3 \implies \rho(H) \le 249$ (Thm.~\ref*{thm:main}).
+  };
+\end{scope}
+
+\begin{scope}[shift={(7.40, 8.20)}]
+  \node[box, fill=openGrey, minimum width=7.15cm, minimum height=5.90cm, anchor=south west] at (0, -0.02) {};
+  \node[font=\footnotesize\bfseries, anchor=north west, text=black!85] at (0.20, 5.76) {All symmetric $e = 6$ (general): \textbf{OPEN}};
+
+  \node[box, fill=partialAmber!85, minimum width=6.75cm, minimum height=4.84cm, anchor=south west] at (0.20, 0.14) {};
+  \node[font=\scriptsize\bfseries, anchor=north west, text width=6.35cm, align=flush left, text=black!85] at (0.36, 4.88) {Single four-sum ($g_0{+}g_3 = g_1{+}g_2$, arb.\ $g_4, g_5$; Sec.~\ref*{sec:general_4sum}):\\[-1pt]{\normalfont paired-slot relations bounded; total $\rho$ still open}};
+
+  \node[box, fill=midGreen!75, minimum width=6.35cm, minimum height=3.48cm, anchor=south west] at (0.40, 0.30) {};
+  \node[font=\scriptsize\bfseries, anchor=north west, text width=5.95cm, align=flush left, text=black!90] at (0.56, 3.70) {One weighted pair ($D \ge 1$; Secs.~\ref*{sec:lower_weighted}--\ref*{sec:upper_weighted}):\\[2pt]{\normalfont $g_0$ weighted: $\rho \le 37D{+}336$;\; $g_5$: $\rho \le 36D{+}333$}};
+
+  \node[box, fill=newGreen, text=white, draw=black!75, line width=1pt, minimum width=5.95cm, minimum height=2.04cm, anchor=south west] at (0.60, 0.46) {};
+  \node[text=white, text width=5.65cm, align=center] at (3.575, 1.48) {
+    {\footnotesize\bfseries Three Equal-Step Pairs (Secs.~\ref*{sec:prelim}--\ref*{sec:AA})}\\[2pt]
+    {\scriptsize $g_1 - g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$\\(+ divisor lifts, Sec.~\ref*{sec:divisor_red})\\[2pt]
+    \textbf{Full $\rho(H) \le 249$}\quad (sharp $K_{\max} \le 3$, $M_3 \le 3$)}
+  };
+\end{scope}
+
+\node[hdr, anchor=west] at (-0.25, 7.42) {(c) Inside three equal-step pairs ($e = 6$): the four counts adding to $249$, and maximum run length $K$};
+
+\begin{scope}[shift={(0.05, 0.55)}]
+  \node[box, fill=openGrey, draw=black!60, minimum width=7.05cm, minimum height=0.64cm, anchor=south west] at (0, 5.75) {};
+  \node[font=\scriptsize, align=center, text=black!85] at (3.525, 6.07) {\textbf{Before:} no uniform bound known on $\rho(H)$};
+
+  \draw[->, >=stealth, line width=1.1pt, newGreen] (3.525, 5.72) -- (3.525, 5.28);
+  \node[font=\footnotesize\bfseries, anchor=west, text=newGreen!90!black] at (0, 5.00) {After (Thm.~\ref*{thm:main}): four buckets ($\le 249$):};
+
+  \node[anchor=west, font=\scriptsize] at (0, 4.34) {Non-matched types + $3$ special $4$-sums (Sec.~\ref*{sec:nonmatched})};
+  \fill[accentBlue!75, rounded corners=1.5pt] (0, 3.80) rectangle (1.98, 4.12);
+  \node[right, font=\scriptsize\bfseries] at (2.04, 3.96) {$\le 60$};
+
+  \node[anchor=west, font=\scriptsize] at (0, 3.30) {Two-pair slots $\{2i,2i{+}1\}\mid\{2j,2j{+}1\}$ (Sec.~\ref*{sec:walk_c6})};
+  \fill[accentBlue!75, rounded corners=1.5pt] (0, 2.76) rectangle (2.67, 3.08);
+  \node[right, font=\scriptsize\bfseries] at (2.73, 2.92) {$\le 27 K_{\max} \le 81$};
+
+  \node[anchor=west, font=\scriptsize] at (0, 2.26) {Pair-quadruple slots $\{2i,2i{+}1\}\mid\text{rest}$ (Sec.~\ref*{sec:walk_c6})};
+  \fill[accentBlue!75, rounded corners=1.5pt] (0, 1.72) rectangle (3.37, 2.04);
+  \node[right, font=\scriptsize\bfseries] at (3.43, 1.88) {$\le 27 K_{\max} + 21 \le 102$};
+
+  \node[anchor=west, font=\scriptsize] at (0, 1.22) {Three-pair $\{0,1\}\mid\{2,3\}\mid\{4,5\}$ (Sec.~\ref*{sec:three_pair})};
+  \fill[accentBlue!75, rounded corners=1.5pt] (0, 0.68) rectangle (0.20, 1.00);
+  \node[right, font=\scriptsize\bfseries] at (0.28, 0.84) {$\le 2 M_3 \le 6$ (sharp)};
+
+  \draw[thick, black!60] (0, 0.36) -- (6.5, 0.36);
+  \node[anchor=west, font=\footnotesize\bfseries, text=newGreen] at (0, 0.04) {Total: $\rho(H) \le 60 + 81 + 102 + 6 = 249$};
+\end{scope}
+
+\begin{scope}[shift={(7.40, 0.55)}]
+  \node[box, fill=openGrey, draw=black!60, minimum width=7.15cm, minimum height=0.64cm, anchor=south west] at (0, 5.75) {};
+  \node[font=\scriptsize, align=center, text=black!85] at (3.575, 6.07) {\textbf{Before:} no bound on run length $K$};
+
+  \draw[->, >=stealth, line width=1.1pt, newGreen] (3.575, 5.72) -- (3.575, 5.28);
+  \node[font=\footnotesize\bfseries, anchor=west, text=newGreen!90!black] at (0, 5.00) {After (Secs.~\ref*{sec:CBA_BB}--\ref*{sec:AA}): max run length ($K_{\max} \le 3$):};
+
+  \node[font=\scriptsize\bfseries, text=black!75] at (4.35, 4.58) {Why the run stops at its upper end};
+  \node[font=\scriptsize\bfseries] at (2.55, 4.22) {Type \textup{A}};
+  \node[font=\scriptsize\bfseries] at (4.35, 4.22) {Type \textup{B}};
+  \node[font=\scriptsize\bfseries] at (6.15, 4.22) {Type \textup{C}};
+
+  \node[font=\scriptsize\bfseries, text=black!75, rotate=90] at (0.18, 2.52) {Lower end stop};
+  \node[font=\scriptsize\bfseries, anchor=east] at (1.58, 3.50) {Type \textup{A}};
+  \node[font=\scriptsize\bfseries, anchor=east] at (1.58, 2.52) {Type \textup{B}};
+  \node[font=\scriptsize\bfseries, anchor=east] at (1.58, 1.54) {Type \textup{C}};
+
+  \node[box, fill=newGreen, text=white, minimum width=1.68cm, minimum height=0.84cm] at (2.55, 3.50) {\textbf{$K \le 3$}\\[-1pt]{\scriptsize sharp (Sec.~\ref*{sec:AA})}};
+  \node[box, fill=newGreen, text=white, minimum width=1.68cm, minimum height=0.84cm] at (4.35, 3.50) {\textbf{$K \le 3$}\\[-1pt]{\scriptsize sharp (Sec.~\ref*{sec:CBA_BB})}};
+  \node[box, fill=knownGreen, minimum width=1.68cm, minimum height=0.84cm] at (6.15, 3.50) {\textbf{$K \le 1$}\\[-1pt]{\scriptsize (Sec.~\ref*{sec:CBA_BB})}};
+
+  \node[box, fill=newGreen, text=white, minimum width=1.68cm, minimum height=0.84cm] at (2.55, 2.52) {\textbf{$K \le 3$}\\[-1pt]{\scriptsize sharp (Sec.~\ref*{sec:CBA_BB})}};
+  \node[box, fill=midGreen, text=white, minimum width=1.68cm, minimum height=0.84cm] at (4.35, 2.52) {\textbf{$K \le 2$}\\[-1pt]{\scriptsize sharp (Sec.~\ref*{sec:CBA_BB})}};
+  \node[box, fill=knownGreen, minimum width=1.68cm, minimum height=0.84cm] at (6.15, 2.52) {\textbf{$K \le 1$}\\[-1pt]{\scriptsize (Sec.~\ref*{sec:CBA_BB})}};
+
+  \node[box, fill=knownGreen, minimum width=1.68cm, minimum height=0.84cm] at (2.55, 1.54) {\textbf{$K \le 1$}\\[-1pt]{\scriptsize (Sec.~\ref*{sec:CBA_BB})}};
+  \node[box, fill=knownGreen, minimum width=1.68cm, minimum height=0.84cm] at (4.35, 1.54) {\textbf{$K \le 1$}\\[-1pt]{\scriptsize (Sec.~\ref*{sec:CBA_BB})}};
+  \node[box, fill=knownGreen, minimum width=1.68cm, minimum height=0.84cm] at (6.15, 1.54) {\textbf{$K \le 1$}\\[-1pt]{\scriptsize (Sec.~\ref*{sec:CBA_BB})}};
+
+  \node[font=\scriptsize, align=left, anchor=west, text=black!85] at (0.0, 0.56) {
+    $K$ = number of terms in a run $h, h+\delta, \dots, h+(K-1)\delta$.\\[1pt]
+    \textup{A}: missing pair enters;\quad \textup{B}: single-generator multiple;\quad \textup{C}: inter-pair edge.
+  };
+\end{scope}
+
+\end{tikzpicture}
+\caption{Before-and-after landscape of Bresinsky's problem (1975) in embedding dimension $e = 6$ (the color legend applies to Panels~(a)--(b)). (a)~Before and after across embedding dimensions $e$: Theorem~\ref{thm:main} proves $\rho(H) \le 249$ for three equal-step pairs ($S_{\mathrm{CS}}(6) \le 249$), while the unrestricted problems in $e = 6$ and $e = 7$ remain open; $e \le 5$ is finite~\cite{H70,B75a,GoelFocused,GoelExp} and $e \ge 8$ fails via the $4$-pair family $H_8(m)$~\cite{GoelFocused,GoelExp}. (b)~Left: why three equal-step pairs ($e = 6$) lack the balanced two-against-two equation behind divergence at $e = 8$; right: the nested symmetric $e = 6$ families---Sections~\ref{sec:prelim}--\ref{sec:AA} settle three equal-step pairs (and Section~\ref{sec:divisor_red} its divisor lifts); Sections~\ref{sec:lower_weighted}--\ref{sec:upper_weighted} give bounds linear in $D$; Section~\ref{sec:general_4sum} bounds paired slots only; general symmetric $e = 6$ stays open (Figure~\ref{fig:b_extensions}, Remark~\ref{rem:scope}). (c)~Inside constant-step $e = 6$: the four counts (drawn to scale) adding up to $\rho(H) \le 249$, and the run-length limits $K \le 1, 2, 3$ across all $9$ pairs of lower/upper stop types (\textup{A}, \textup{B}, \textup{C}), attained for \textup{AA}, \textup{AB}, \textup{BA}, and \textup{BB}.}
+\label{fig:b_survey}
+\end{figure}

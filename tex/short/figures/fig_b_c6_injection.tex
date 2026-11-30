@@ -1,0 +1,34 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  scale=0.90, transform shape,
+  bucket/.style={draw=black!70, rounded corners=2.5pt, inner sep=4pt, align=center, font=\scriptsize},
+  tgt/.style={draw=black!70, rounded corners=2.5pt, inner sep=4pt, align=center, font=\scriptsize}
+]
+\definecolor{cGreen}{RGB}{34,122,68}
+\definecolor{cBlue}{RGB}{44,98,162}
+\definecolor{cAmber}{RGB}{214,148,26}
+
+\node[font=\footnotesize\bfseries] at (7.0, 4.45) {Counting pair-quadruple elements ($\{0, 1\} \mid \{2, 3, 4, 5\}$): each $h \in S_{\mathrm{main}}$ maps into a chain $\mathcal{C} \subseteq \mathcal{B}_{23;45}$};
+
+\node[bucket, fill=cGreen!16, draw=cGreen, minimum width=3.85cm] (s111) at (2.15, 3.30) {\textbf{$S'_{(1,1,1)}$}\\[1pt]{\scriptsize $e_{24} = e_{25} = e_{35} = 1$}};
+\node[bucket, fill=cBlue!16, draw=cBlue, minimum width=3.85cm] (s110) at (2.15, 1.98) {\textbf{$S'_{(1,1,0)}$}\\[1pt]{\scriptsize $e_{24} = e_{25} = 1,\; e_{35} = 0$}};
+\node[bucket, fill=cAmber!22, draw=cAmber, minimum width=3.85cm] (s011) at (2.15, 0.66) {\textbf{$S'_{(0,1,1)}$}\\[1pt]{\scriptsize $e_{24} = 0,\; e_{25} = e_{35} = 1$}};
+
+\node[tgt, fill=cGreen!10, draw=cGreen!80, minimum width=5.90cm] (t111) at (10.70, 3.30) {Adjacent pairs $(b, b{+}\delta)$ inside walks in $\mathcal{C}$\\[1pt]{\scriptsize count $\le \sum_{i=1}^{N_{\mathcal{C}}} (K_i - 1) \le N_{\mathcal{C}}(K_{\max} - 1)$}};
+\node[tgt, fill=cBlue!10, draw=cBlue!80, minimum width=5.90cm] (t110) at (10.70, 1.98) {Top-\textup{A}-stopped walk endpoints in $\mathcal{C}$\\[1pt]{\scriptsize count $\le \min(N_{\mathcal{C}}, 2)$ by Lemma~\ref{lem:gaplock}(2)}};
+\node[tgt, fill=cAmber!14, draw=cAmber!90!black, minimum width=5.90cm] (t011) at (10.70, 0.66) {Bottom-\textup{A}-stopped walk endpoints in $\mathcal{C}$\\[1pt]{\scriptsize count $\le \min(N_{\mathcal{C}}, 2)$ by Lemma~\ref{lem:gaplock_dn}}};
+
+\draw[->, >=stealth, thick, cGreen] (s111.east) -- (t111.west) node[midway, above, font=\scriptsize] {$h \mapsto (\psi^*(h), \psi_*(h))$};
+\draw[->, >=stealth, thick, cBlue] (s110.east) -- (t110.west) node[midway, above, font=\scriptsize] {$h \mapsto \psi^*(h)$};
+\draw[->, >=stealth, thick, cAmber!75!black] (s011.east) -- (t011.west) node[midway, above, font=\scriptsize, text=cAmber!65!black] {$h \mapsto \psi_*(h)$};
+
+\node[draw=cGreen, fill=cGreen!8, rounded corners=2pt, inner sep=4.5pt, font=\scriptsize, align=center] at (7.0, -0.55) {
+  Per chain $\mathcal{C}$ ($N_{\mathcal{C}} \le 3$ walks): $|S_{\mathrm{main}}(\mathcal{C})| \le N_{\mathcal{C}}(K_{\max} - 1) + 2\min(N_{\mathcal{C}}, 2) \le 3 K_{\max} + 1$.\\
+  Across $\le 9$ chains: $\le 27 K_{\max} + 9$ (plus $\le 6$ boundary and $\le 6$ minimal-multiple elements $\implies 27 K_{\max} + 21$).
+};
+\end{tikzpicture}
+\caption{How pair-quadruple Betti elements in slot $\{0, 1\} \mid \{2, 3, 4, 5\}$ are counted via the dual maps $\psi^*(h) = F - h + g_0 + g_2 + g_4 + \delta$ and $\psi_*(h) = \psi^*(h) + \delta$ (Theorem~\ref{thm:c6_sharp}). Here $e_{ij} = 1$ if $h - g_i - g_j \in H$ (the edge $i\text{--}j$ lies in $G_h$) and $0$ otherwise; $S_{\mathrm{main}}$ is the set of elements with $a, b \ge 2$ outside the minimal-multiple subset $S_{\mathrm{pure}}$; and $N_{\mathcal{C}} \le 3$ is the number of walks in a same-orientation chain $\mathcal{C} \subseteq \mathcal{B}_{23;45}$. Adding the at most six boundary elements ($a = 1$ or $b = 1$) and the at most six minimal-multiple elements in $S_{\mathrm{pure}}$ (Proposition~\ref{prop:c6_minmult}) gives at most $27 K_{\max}(H) + 21 \le 102$ pair-quadruple elements across all three slots.}
+\label{fig:b_c6_injection}
+\end{figure}
