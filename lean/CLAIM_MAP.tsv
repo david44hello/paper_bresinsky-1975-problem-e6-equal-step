@@ -1,0 +1,60 @@
+paper_ref	tex_lines	claim_summary	lean_declaration	status	notes
+Eq. (2) / eq:rosales_b	162-165	Rosales minimal presentation cardinality formula rho(H) = sum_{h in Betti(H)} (c(h) - 1)	BresinskyB.Paper.rosales_presentation_formula	PROVED	Rosales minimal presentation cardinality bridge
+Eq. (2) / Betti finiteness	162-165	Betti set characterization h in bettiFinset iff IsBetti g h and finiteness of Betti(H)	BresinskyB.Paper.bettiFinset_iff_isBetti_and_finite	PROVED	Running-text claim + finiteness guarantee for Set.ncard bounds
+Sec. 2 / Herzog 3-gen	223-227	Herzog (1970) 3-generator minimal relation structure (CI vs non-CI, v1+v3+v5=0, any two form Z-basis)	BresinskyB.Paper.herzog_three_gen	PROVED	Self-contained proof in Lean (zero custom axioms)
+Sec. 2 / Eq. (1) eq:foursum	156-159	Minimal generation implies delta not in H and three four-sum identities	BresinskyB.Paper.delta_not_mem_and_foursums	PROVED	Running-text claim
+Sec. 2 / unwrapped & Sylvester	176-180	Unwrapped representation uniqueness in S_{2i,2i+1} and Sylvester symmetry on Gamma_i Z with largest gap F_i	BresinskyB.Paper.sec2_pair_unwrapped_unique_and_sylvester	PROVED	Running-text claim
+Sec. 3 opening	269	At most 3 singleton-free special four-sum elements contribute <= 6 to rho(H)	BresinskyB.Paper.special_foursums_budget	PROVED	Running-text claim
+Sec. 4 boundary PQ	426	At most 2 boundary (a=1 or b=1) elements per pair-quadruple slot, <= 6 total	BresinskyB.Paper.pair_quad_boundary_le_six	PROVED	Running-text claim
+Sec. 4 PQ signatures	442	In pair-quadruple slot {0,1}|{2,3,4,5}, signature (0,0,0) forbidden and (0,1,0) forces h=g2+g5	BresinskyB.Paper.pair_quad_sig_forbidden	PROVED	Running-text claim
+Theorem 1.1(1) / thm:main	129	Sharp three-pair multiplicity M_3(H) <= 3, equality attained	BresinskyB.Paper.theorem_1_1_part1	PROVED	Includes witness existence
+Theorem 1.1(2) / thm:main	130	Two-pair walk bounds across all nine stop types, sharp for BB, BA, AB, AA and the overall maximum K_max = 3	BresinskyB.Paper.theorem_1_1_part2	PROVED	Includes BB/BA/AB/AA witnesses and K_max = 3
+Theorem 1.1(3) / thm:main	131-136	Global presentation bound rho(H) <= 81 + 54 K_max(H) + 2 M_3(H) <= 249 and S_CS(6) <= 249	BresinskyB.Paper.theorem_1_1_part3	PROVED	S_CS6 valued in ENat (non-vacuous)
+Theorem 1.1 / thm:main	126-138	Unified headline Theorem 1.1 (all three parts combined)	BresinskyB.Paper.theorem_1_1_main	PROVED	Main headline target
+Remark 1.2 / rem:scope (part 1)	140-142	Theorem 1.1 holds across all 6 orderings and both CI and non-CI subsemigroups	BresinskyB.Paper.theorem_1_1_main	PROVED	Direct consequence of no ordering/CI hypothesis in SixConstantStep
+Remark 1.2 / rem:scope (part 2)	141-142	Expanded version results (Sections 8-11)		NOT COUNTED	Expanded version (outside focused paper)
+Lemma 2.1 / lem:edge_collapse	168-170	Four-Sum Edge-Collapse	BresinskyB.Paper.lemma_2_1_edge_collapse	PROVED	Section 2
+Theorem 2.2 / thm:nowrap	182-184	Universal No-Wrap for Isolated Matched Pairs (all k >= 2)	BresinskyB.Paper.theorem_2_2_nowrap	PROVED	General 2k-generated constant-step
+Corollary 2.3 / cor:nowrap_x	200-206	Dual No-Wrap and Jump-Free X-Shift (strict gamma/eta bounds and jump-free linear shift)	BresinskyB.Paper.corollary_2_3_nowrap_x	PROVED	Base + (1) B0145 + (2) B123
+Proposition 2.4 / prop:z3dual	229-236	Three-Dimensional Box-Partition Duality (parts 1-3)	BresinskyB.Paper.proposition_2_4_z3dual	PROVED	Section 2
+Lemma 2.5 / lem:axis_uncond	246-252	Unconditional Axis Bounds (parts 1-2, B0145 and B123)	BresinskyB.Paper.lemma_2_5_axis_uncond	PROVED	Section 2
+Lemma 3.1 / lem:orbits13	271-282	Singleton budget (<= 12) and complete 13-orbit singleton-free classification	BresinskyB.Paper.lemma_3_1_orbits13	PROVED	Section 3
+Proposition 3.2 / prop:unified6	298-300	Unified Six-Slot Collapse for the Seven Witness Orbits (<= 6)	BresinskyB.Paper.proposition_3_2_unified6	PROVED	Section 3
+Proposition 3.3 / prop:rem3	316-322	Bounds for remaining three non-matched orbits (<= 12 and <= 24)	BresinskyB.Paper.proposition_3_3_rem3	PROVED	Section 3
+Proposition 3.4 / prop:nonmatched_budget	334-336	Non-matched and special four-sum budget (<= 60)	BresinskyB.Paper.proposition_3_4_nonmatched_budget	PROVED	Section 3 + Table 1
+Sec. 4 / maximal walks finite	351-420	Finiteness of the set of maximal two-pair walks (start, length) in every two-pair slot	BresinskyB.Paper.maximal_walks_finite	PROVED	Finiteness guarantee for Set.ncard walk-count bounds in 4.3-4.5
+Lemma 4.1 / lem:walklock	351-358	Same-Orientation Walk Lock (generalized inter-pair edge hypotheses, any two matched pairs)	BresinskyB.Paper.lemma_4_1_walklock	PROVED	Section 4
+Lemma 4.2 / lem:opp3	374-376	At Most Three Same-Orientation Chains of Walks (<=3 chains of whole maximal walks, each on a step-delta line)	BresinskyB.Paper.lemma_4_2_opp3	PROVED	Section 4
+Lemma 4.3 / lem:gaplock	392-398	No Cross-Edge Gaps and Walk-Gap Lock (<= 2 top-A, <= 3 total walks per same-orientation chain)	BresinskyB.Paper.lemma_4_3_gaplock	PROVED	Section 4
+Lemma 4.4 / lem:gaplock_dn	410-412	Bottom-A Walk Lock (<= 2 bottom-A walks per same-orientation chain)	BresinskyB.Paper.lemma_4_4_gaplock_dn	PROVED	Section 4
+Proposition 4.5 / prop:twopair_budget	418-420	Two-pair walk-count budget (<= 27 K_max(H) Betti elements and rho contribution)	BresinskyB.Paper.proposition_4_5_twopair_budget	PROVED	Section 4 + Table 1
+Sec. 4 PQ dual identities	431-440	For non-boundary h in pairQuadSlot 0, psi*(h) and psi_*(h) have no {2,3}-{4,5} edge and satisfy the four membership identities	BresinskyB.Paper.sec4_pq_dual_identities	PROVED	Running-text claim before Prop 4.6
+Proposition 4.6 / prop:c6_minmult	444-446	Minimal-Multiple Exclusion Across All Three Slots (|S_pure| <= 6)	BresinskyB.Paper.proposition_4_6_c6_minmult	PROVED	Section 4
+Theorem 4.7 / thm:c6_sharp	463-465	Three-Way Pair-Quadruple Reduction (<= 3 K_max + 1 per chain, <= 27 K_max + 21 total and rho contribution)	BresinskyB.Paper.theorem_4_7_c6_sharp	PROVED	Section 4 + Table 1
+Sec. 5 opening	488-490	Every h in B123 has unique unwrapped representations on all three matched pairs, all six coefficients >= 1	BresinskyB.Paper.sec5_b123_unique_reps	PROVED	Running-text claim
+Lemma 5.1 / lem:o12_line	492-499	Single Line, Self-Line Involution, and No Third-Pair Wrap (parts 1-3)	BresinskyB.Paper.lemma_5_1_o12_line	PROVED	Section 5
+Theorem 5.2 / thm:o12_sharp	545-547	Sharp Three-Pair Bound M_3(H) = K <= 3 + sharpness	BresinskyB.Paper.theorem_5_2_o12_sharp	PROVED	Section 5
+Table 1 / three-pair rho	89	Three-pair Betti elements contribute <= 2 M_3(H) <= 6 to rho(H)	BresinskyB.Paper.table1_three_pair_rho_le_six	PROVED	Table 1 coverage link
+Example M_3=0 (Thm 5.2)	546	<7,8,9,10,11,12>, delta=1, F=13, B123={}, M_3=0	BresinskyB.Paper.witness_5_2_m3_eq_0	PROVED	Kernel-checked example
+Witness M_3=3 (Thm 5.2 / Table 1)	89, 561	<112,143,80,111,140,171>, delta=31, F=881, B123={591,622,653}, M_3=3	BresinskyB.Paper.witness_5_2_m3_eq_3	PROVED	Kernel-checked witness
+Sec. 6 opening	575-578	Linear shifts along two-pair walks (a1, bK, c1, dK >= K) and automatic endpoint exclusions at h0 and h_{K+1}	BresinskyB.Paper.sec6_walk_shift_and_endpoints	PROVED	Running-text claim
+Sec. 6 Type-B stop	575-578	Lower Type-B stop forces b1=1 or d1=1; upper Type-B stop forces aK=1 or cK=1	BresinskyB.Paper.sec6_type_b_forces_boundary	PROVED	Running-text claim
+Lemma 6.1 / lem:6axis	583-591	Six-Axis Membership and Herzog Barriers (parts 1-4, including m3 >= eta1 + 2 / + 3)	BresinskyB.Paper.lemma_6_1_6axis	PROVED	Section 6
+Proposition 6.2 / prop:c_kill	609-611	Bound for C-Stopped Walks (all 5 C-stopped types K <= 1)	BresinskyB.Paper.proposition_6_2_c_kill	PROVED	Section 6
+Lemma 6.3 / lem:bot_compare	629-636	Corner Comparison at Lower/Upper Type-B Stop (parts 1-2 + symmetric upper Type-B)	BresinskyB.Paper.lemma_6_3_bot_compare	PROVED	Section 6
+Proposition 6.4 / prop:ba_sharp	666-668	Sharp Bound for Half-Stopped Walks (BA/AB K <= 3 + both BA and AB sharpness)	BresinskyB.Paper.proposition_6_4_ba_sharp	PROVED	Section 6
+Witness BA K=3 (Prop 6.4 / Table 1)	94, 681	<112,125,132,145,64,77>, delta=13, F=707, BA walk {461,474,487}	BresinskyB.Paper.witness_6_4_ba_len_3	PROVED	Kernel-checked witness
+Witness AB K=3 (Prop 6.4 / Table 1)	95, 681	<57,64,77,84,73,80>, delta=7, F=407, rho=20, AB walk {299,306,313}	BresinskyB.Paper.witness_6_4_ab_len_3	PROVED	Kernel-checked witness
+Proposition 6.5 / prop:bb_sharp	686-688	Sharp Bound for Doubly Boundary-Stopped Walks (BB K <= 2 + sharpness)	BresinskyB.Paper.proposition_6_5_bb_sharp	PROVED	Section 6
+Witness BB K=2 (Prop 6.5 / Table 1)	93, 732	<40,79,114,153,24,63>, delta=39, F=323, BB walk {159,198}	BresinskyB.Paper.witness_6_5_bb_len_2	PROVED	Kernel-checked witness
+Sec. 7 opening / AAWalkData	740-753	For every maximal AA two-pair walk (K >= 2), all factorizations of h0-g3 lie in S_UP, all factorizations of h_{K+1}-g2 lie in S_DN, and AAWalkData exists with q < m3 and q' < m'2	BresinskyB.Paper.sec7_aa_walk_data_exists	PROVED	Section 7 opening existence theorem
+Lemma 7.1 / lem:aa_setup	760-773	Weight Rigidity, Herzog Identification, and Exceeding Corners (parts 1-3, including CI exclusion)	BresinskyB.Paper.lemma_7_1_aa_setup	PROVED	Section 7
+Proposition 7.2 / prop:aa_interior	817-819	Interior Case p, s, p', s' >= 1 -> K <= 3	BresinskyB.Paper.proposition_7_2_aa_interior	PROVED	Section 7
+Lemma 7.3 / lem:aa_uxkill_eta0	847-853	Exceeding-Corner Elimination from X_K, X_1 and Boundary-Dual Positivity (parts 1-2)	BresinskyB.Paper.lemma_7_3_aa_uxkill_eta0	PROVED	Section 7
+Lemma 7.4 / lem:aa_xjump_g2	882-884	Eliminating K >= 4 When g2 = max(g0, g2, g4)	BresinskyB.Paper.lemma_7_4_aa_xjump_g2	PROVED	Section 7
+Lemma 7.5 / lem:aa_g0_g4	894-896	Eliminating Simultaneous Exceeding Corners When g0 = max or g4 = max	BresinskyB.Paper.lemma_7_5_aa_g0_g4	PROVED	Section 7
+Lemma 7.6 / lem:boundary_sat	939-941	Boundary Saturation (all 4 symmetries)	BresinskyB.Paper.lemma_7_6_boundary_sat	PROVED	Section 7
+Theorem 7.7 / thm:aa_sharp	947-949	Sharp Bound for Double-Stopped Walks (AA K <= 3 + sharpness)	BresinskyB.Paper.theorem_7_7_aa_sharp	PROVED	Section 7
+Witness AA K=3 (Thm 7.7 / Table 1 / Sec 8)	96, 957, 974	<80,91,88,99,100,111>, delta=11, F=605, rho=22, AA walk {411,422,433}	BresinskyB.Paper.witness_7_7_aa_len_3_rho_22	PROVED	Kernel-checked witness
+Sec. 8 / expanded summary	974	Companion expanded version one-weighted-pair bounds (M_3 <= 8, walk length <= 4)		NOT COUNTED	Expanded version (outside focused paper)
+Conjecture 8.1 / conj:weighted_uniform	976-981	Open conjecture on weight-independent finiteness for one-weighted-pair e=6 families		NOT COUNTED	Open conjecture (Section 8)
