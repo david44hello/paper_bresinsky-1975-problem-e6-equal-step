@@ -21,9 +21,9 @@
 
 \node[box, draw=regDiv!80!black, fill=regDiv!12, text width=6.55cm] (B2) at (8.40, 3.95) {
   \textbf{\textcolor{regDiv!75!black}{Ext.\ 1: Exterior Divisor Reduction (Sec.~\ref{sec:divisor_red})}}\\[2pt]
-  $g_1 - g_0 = g_3 - g_2 = q g_5 - p g_4 = \delta$ ($p = \gcd(\text{all but } g_4),\; q = \gcd(\text{all but } g_5)$)\\[1pt]
+  $g_1 - g_0 = g_3 - g_2 = q g_5 - p g_4 = \delta$\\ ($p = \gcd(\text{all but } g_4),\; q = \gcd(\text{all but } g_5)$)\\[1pt]
   \textbf{Bound:} $\rho(H) \le 249$ (independent of $p, q \ge 1$)\\
-  \textbf{How:} Dividing out $p, q$ gives a constant-step $6$-tuple $\widetilde{T}$ with $\rho(H) = \rho(\widetilde{T})$
+  \textbf{How:} dividing out $p, q$ yields a constant-step $6$-tuple $\widetilde{T}$ generating $T := \langle \widetilde{T} \rangle$ with $\rho(H) = \rho(\widetilde{T})$ and $\edim(T) \in \{4, 5, 6\}$
 };
 
 \node[box, draw=regWgt!80!black, fill=regWgt!12, text width=6.45cm] (B3) at (0, 0.70) {
@@ -54,6 +54,6 @@
 \draw[->, line width=0.9pt, black!70] (B4.south) -- node[right=2pt, font=\scriptsize] {drop weighted step} (B5.north -| B4.south);
 
 \end{tikzpicture}
-\caption{Hierarchy of the symmetric $e = 6$ families treated in this expanded version. Each arrow goes from a family to a wider family (not to a stronger bound): from the constant-step core (Sections~\ref{sec:prelim}--\ref{sec:AA}) to its divisor lifts (Section~\ref{sec:divisor_red}), the two one-weighted-pair families (Sections~\ref{sec:lower_weighted}--\ref{sec:upper_weighted}), and arbitrary $g_4, g_5$ under a single four-sum relation $g_0 + g_3 = g_1 + g_2$ (Section~\ref{sec:general_4sum}, reached from Extension~2 after relabelling the two unweighted pairs to $\{0, 1\}, \{2, 3\}$; here a \emph{paired slot} consists of Betti elements whose Rosales graph separates two pairs inside $\{g_0, g_1, g_2, g_3\}$, while a bound on all of $\rho(H)$ remains open).}
+\caption{Hierarchy of the symmetric $e = 6$ families treated in this expanded version. Each arrow goes from a family to a wider family (not to a stronger bound): from the constant-step core (Sections~\ref{sec:prelim}--\ref{sec:AA}) to its divisor lifts (Section~\ref{sec:divisor_red}), the two one-weighted-pair families (Sections~\ref{sec:lower_weighted}--\ref{sec:upper_weighted}), and arbitrary $g_4, g_5$ under a single four-sum relation $g_0 + g_3 = g_1 + g_2$ (Section~\ref{sec:general_4sum}, reached from Extension~2 after relabelling the two unweighted pairs to $\{0, 1\}, \{2, 3\}$; here a \emph{paired slot} consists of Betti elements whose Rosales graph has two disjoint pairs inside $\{g_0, g_1, g_2, g_3\}$ as separate connected components, while a bound on all of $\rho(H)$ remains open).}
 \label{fig:b_extensions}
 \end{figure}

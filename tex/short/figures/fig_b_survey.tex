@@ -2,7 +2,7 @@
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  scale=0.89, transform shape,
+  scale=0.855, transform shape,
   box/.style={draw=black!65, rounded corners=2.5pt, inner sep=2.5pt, align=center},
   hdr/.style={font=\footnotesize\bfseries, align=center}
 ]
@@ -34,7 +34,7 @@
 \node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.06cm] at (1.72, 18.36) {\textbf{$e = 3$}\\[-1pt]{\scriptsize $S(3) = 2$}};
 \node[box, fill=knownGreen, minimum width=1.36cm, minimum height=1.06cm] at (3.20, 18.36) {\textbf{$e = 4$}\\[-1pt]{\scriptsize $S(4) = 5$}};
 \node[box, fill=knownGreen, minimum width=2.12cm, minimum height=1.06cm] at (5.06, 18.36) {\textbf{$e = 5$}\\[-1pt]{\scriptsize $S(5) \le 60$~\cite{GoelFocused}}\\[-1pt]{\scriptsize ($\le 41$~\cite{GoelExp})}};
-\node[box, fill=openGrey, draw=black!70, minimum width=4.36cm, minimum height=1.06cm] (b_e6) at (8.42, 18.36) {\textbf{$e = 6$: Open}\\[-1pt]{\scriptsize no uniform bound for $3$ pairs}};
+\node[box, fill=openGrey, draw=black!70, minimum width=4.36cm, minimum height=1.06cm] (b_e6) at (8.42, 18.36) {\textbf{$e = 6$: Open}\\[-1pt]{\scriptsize no uniform bound for}\\[-1pt]{\scriptsize $3$ equal-step pairs}};
 \node[box, fill=openGrey, minimum width=1.18cm, minimum height=1.06cm] at (11.31, 18.36) {\textbf{$e = 7$}\\[-1pt]{\scriptsize Open}};
 \node[box, fill=failRed, text=white, minimum width=2.24cm, minimum height=1.06cm] at (13.14, 18.36) {\textbf{$e \ge 8$}\\[-1pt]{\scriptsize $S(e) = \infty$~\hypersetup{citecolor=white}\cite{GoelFocused}}};
 
@@ -169,6 +169,6 @@
 \end{scope}
 
 \end{tikzpicture}
-\caption{Before-and-after landscape of Bresinsky's problem (1975) in embedding dimension $e = 6$ (the color legend applies to Panels~(a)--(b)). (a)~Before and after across embedding dimensions $e$: Theorem~\ref{thm:main} proves $\rho(H) \le 249$ for three equal-step pairs ($S_{\mathrm{CS}}(6) \le 249$), while the unrestricted problems in $e = 6$ and $e = 7$ remain open; $e \le 5$ is finite~\cite{H70,B75a,GoelFocused,GoelExp} and $e \ge 8$ fails via the $4$-pair family $H_8(m)$~\cite{GoelFocused,GoelExp}. (b)~Left: why three equal-step pairs ($e = 6$) lack the balanced two-against-two equation behind divergence at $e = 8$; right: where the family settled here ($S_{\mathrm{CS}}(6) \le 249$) sits inside all symmetric $e = 6$ semigroups---in the expanded version~\cite{GoelBExp} (Remark~\ref{rem:scope}), the green weighted families have full bounds for each fixed $D$, the yellow single-four-sum family has paired-slot bounds, and the grey box is the unrestricted open problem. (c)~Inside constant-step $e = 6$: the four counts (drawn to scale) adding up to $\rho(H) \le 249$, and the run-length limits $K \le 1, 2, 3$ across all $9$ pairs of lower/upper stop types (\textup{A}, \textup{B}, \textup{C}), attained for \textup{AA}, \textup{AB}, \textup{BA}, and \textup{BB}.}
+\caption{Before-and-after landscape of Bresinsky's problem (1975) in embedding dimension $e = 6$ (the color legend applies to Panels~(a)--(b)). (a)~Before and after across embedding dimensions $e$: Theorem~\ref{thm:main} proves $\rho(H) \le 249$ for three equal-step pairs, while the unrestricted problems in $e = 6$ and $e = 7$ remain open; $S(e)$ is finite for $e \le 5$~\cite{H70,B75a,GoelFocused,GoelExp} and infinite for $e \ge 8$~\cite{GoelFocused,GoelExp} (at $e = 8$ through the $4$-pair family $H_8(m)$). (b)~Left: why three equal-step pairs ($e = 6$) lack the balanced two-against-two equation behind divergence at $e = 8$; right: where the family settled here ($S_{\mathrm{CS}}(6) \le 249$) sits inside all symmetric $e = 6$ semigroups---in the expanded version~\cite{GoelBExp} (Remark~\ref{rem:scope}), the green weighted families have full bounds for each fixed $D$, the yellow single-four-sum family has paired-slot bounds, and the grey box is the unrestricted open problem. (c)~Inside constant-step $e = 6$: the four counts (drawn to scale) adding up to $\rho(H) \le 249$, and the run-length limits $K \le 1, 2, 3$ across all $9$ pairs of lower/upper stop types (\textup{A}, \textup{B}, \textup{C}), attained for \textup{AA}, \textup{AB}, \textup{BA}, and \textup{BB}.}
 \label{fig:b_survey}
 \end{figure}

@@ -62,10 +62,10 @@ is minimally $6$-generated, symmetric with Frobenius number $F(H_{p,q}) = 323 p 
 \end{corollary}
 
 \begin{proof}
-The base $6$-tuple $T_0 = \langle 40, 79, 114, 153, 24, 63 \rangle$ is minimally $6$-generated (no generator is a nonnegative combination of the smaller ones, and $\gcd(40, 79) = 1$) and symmetric with Frobenius number $F(T_0) = 323$ (a direct finite check of its Ap\'ery set modulo $24$, whose largest element is $347 = 323 + 24$; see Table~\ref{tab:b_summary} and Proposition~\ref{prop:bb_sharp}) with constant step $39$. Since $\gcd(40, 79, 114, 153) = 1$ and $\gcd(p, 24) = \gcd(q, 63) = \gcd(p, q) = 1$, the displayed generators of $H_{p,q}$ satisfy
+The base $6$-tuple $\widetilde{T}_0 := (40, 79, 114, 153, 24, 63)$ generates the minimally $6$-generated numerical semigroup $T_0 = \langle \widetilde{T}_0 \rangle$ (no generator is a nonnegative combination of the smaller ones, and $\gcd(40, 79) = 1$), which is symmetric with Frobenius number $F(T_0) = 323$ (a direct finite check of its Ap\'ery set modulo $24$, whose largest element is $347 = 323 + 24$; see Table~\ref{tab:b_summary} and Proposition~\ref{prop:bb_sharp}) with constant step $39$. Since $\gcd(40, 79, 114, 153) = 1$ and $\gcd(p, 24) = \gcd(q, 63) = \gcd(p, q) = 1$, the displayed generators of $H_{p,q}$ satisfy
 \[
 k = \gcd(40pq, 79pq, 114pq, 153pq, 63p) = p, \qquad
 l = \gcd(40pq, 79pq, 114pq, 153pq, 24q) = q.
 \]
-Every generator other than $24q$ is divisible by $p > 1$ whereas $p \nmid 24q$, so $24q$ is minimal; symmetrically $63p$ is minimal (as $q > 1$ and $q \nmid 63p$); and the four ordinary generators are minimal because any representation of one in the others would lie at residues $r = s = 0$ and descend to a redundancy in $T_0$. Theorem~\ref{thm:divisor_red} therefore applies with $\widetilde{T} = T_0$, yielding symmetry, the stated Frobenius number, and $\rho(H_{p,q}) = \rho(T_0) \le 249$.
+Every generator other than $24q$ is divisible by $p > 1$ whereas $p \nmid 24q$, so $24q$ is minimal; symmetrically $63p$ is minimal (as $q > 1$ and $q \nmid 63p$); and the four ordinary generators are minimal because any representation of one in the others would lie at residues $r = s = 0$ and descend to a redundancy in $T_0$. Theorem~\ref{thm:divisor_red} therefore applies with $\widetilde{T} = \widetilde{T}_0$, yielding symmetry, the stated Frobenius number, and $\rho(H_{p,q}) = \rho(T_0) \le 249$.
 \end{proof}

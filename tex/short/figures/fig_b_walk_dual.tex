@@ -49,7 +49,7 @@
 \draw[<->, >=stealth, dashed, black!55] (h1) -- (x1);
 \draw[<->, >=stealth, dashed, black!55] (hk) -- (xk);
 
-\node[font=\scriptsize, align=center, text width=10.6cm, text=black!85] at (10.15, -0.30) {$(a_r, b_r); (c_r, d_r)$ means $h_r = a_r g_0 + b_r g_1 = c_r g_4 + d_r g_5$. Each $+\delta$ step shifts $g_0 \to g_1$ and $g_4 \to g_5$, while $X_r = \gamma_r g_2 + \eta_r g_3$ shifts $(\gamma_r, \eta_r)$ by $(+1, -1)$ with no wrap jump (Cor.~\ref{cor:nowrap_x}).};
+\node[font=\scriptsize, align=flush center, text width=9.4cm, text=black!85] at (10.15, -0.30) {$(a_r, b_r); (c_r, d_r)$ means $h_r = a_r g_0 + b_r g_1 = c_r g_4 + d_r g_5$. Each $+\delta$ step shifts $g_0 \to g_1$ and $g_4 \to g_5$, while $X_r = \gamma_r g_2 + \eta_r g_3$ shifts $(\gamma_r, \eta_r)$ by $(+1, -1)$ with no wrap jump (Cor.~\ref{cor:nowrap_x}).};
 \end{tikzpicture}
 \caption{(a)~A two-pair Betti element $h \in \mathcal{B}_{01;45}$ has isolated matched components $\{0, 1\}$ and $\{4, 5\}$: all four inter-pair edges $(0,4), (1,5), (0,5), (1,4)$ are absent in $G_h$ (dotted: same parity; dashed: mixed parity), and by $g_0 + g_5 = g_1 + g_4$, either mixed inter-pair edge $(0, 5)$ or $(1, 4)$ would merge all four vertices (Lemma~\ref{lem:edge_collapse}). (b)~Along a maximal contiguous step-$\delta$ walk $h_1, \dots, h_K$, the unique representations $h_r = a_r g_0 + b_r g_1 = c_r g_4 + d_r g_5$ shift linearly by $(-1, +1)$ while the dual sequence $X_r = F - h_r + g_0 + g_5 = \gamma_r g_2 + \eta_r g_3 \in S_{23} = \langle g_2, g_3 \rangle$ decreases by $\delta$ per step with $(\gamma_r, \eta_r)$ shifting by $(+1, -1)$ and no wrap jump.}
 \label{fig:b_walk_dual}
