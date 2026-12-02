@@ -36,7 +36,8 @@ structure ConstantStepSystem (k : ℕ) (H : AddSubmonoid ℕ)
   symmetric : SymmetricAt H F
   hδ : 0 < δ
   step : ∀ j : Fin k,
-    g ⟨2 * j.val + 1, by omega⟩ = g ⟨2 * j.val, by omega⟩ + δ
+    g ⟨2 * j.val + 1, Nat.mul_le_mul_left 2 j.isLt⟩ =
+      g ⟨2 * j.val, Nat.lt_of_succ_lt (Nat.mul_le_mul_left 2 j.isLt)⟩ + δ
 
 /-- A symmetric 6-generated constant-step numerical semigroup
 `H = ⟨g₀, g₁, g₂, g₃, g₄, g₅⟩` with `g₁ - g₀ = g₃ - g₂ = g₅ - g₄ = δ > 0`.
@@ -53,7 +54,8 @@ noncomputable def S_CS6 : ℕ∞ :=
 
 /-- The `i`-th matched pair `{2i, 2i + 1}` in `Fin (2 * k)`. -/
 def matchedPairK {k : ℕ} (i : Fin k) : Finset (Fin (2 * k)) :=
-  {⟨2 * i.val, by omega⟩, ⟨2 * i.val + 1, by omega⟩}
+  {⟨2 * i.val, Nat.lt_of_succ_lt (Nat.mul_le_mul_left 2 i.isLt)⟩,
+   ⟨2 * i.val + 1, Nat.mul_le_mul_left 2 i.isLt⟩}
 
 /-- The `i`-th matched pair `{2i, 2i + 1}` in `Fin 6`. -/
 abbrev matchedPair (i : Fin 3) : Finset (Fin 6) := matchedPairK i

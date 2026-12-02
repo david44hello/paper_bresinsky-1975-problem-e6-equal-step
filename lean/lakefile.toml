@@ -19,3 +19,11 @@ weakLeanArgs = ["-j1"]
 [[lean_lib]]
 name = "BresinskyB"
 weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "RegistryChallenge"
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "RegistrySolution"
+weakLeanArgs = ["-j1"]

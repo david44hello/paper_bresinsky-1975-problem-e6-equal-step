@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Bresinsky.exists_presentation_size",
+    "BresinskyB.Paper.theorem_1_1_part1",
+    "BresinskyB.Paper.theorem_1_1_part2",
+    "BresinskyB.Paper.theorem_1_1_part3",
+    "BresinskyB.Paper.theorem_1_1_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

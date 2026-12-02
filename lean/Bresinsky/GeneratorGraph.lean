@@ -54,9 +54,9 @@ abbrev Vertex (h : ℕ) :=
 
 /-- An edge is a two-element divisor face, equivalently a co-occurrence of
 its endpoints in a factorization. -/
-def graph (h : ℕ) : SimpleGraph (Vertex g h) where
+@[expose] def graph (h : ℕ) : SimpleGraph (Vertex g h) where
   Adj i j := i ≠ j ∧ SignedDivisorFace (AddSubmonoid.closure (Set.range g)) g h {i.val, j.val}
-  symm := ⟨fun i j h => ⟨h.1.symm, by simpa [Finset.pair_comm] using h.2⟩⟩
+  symm := ⟨fun i j h => ⟨h.1.symm, Finset.pair_comm i.val j.val ▸ h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
 private theorem hasWitness (i : Vertex g h) : ∃ x : FactorFiber g h, i.val ∈ factorSupport x.val := by

@@ -17,6 +17,10 @@ FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
     r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
 )
+CHALLENGE_FORBIDDEN = re.compile(
+    r"\b(?:admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
+    r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
+)
 IDENT = r"[^\W\d][\w']*"
 NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")
 REPORT = re.compile(
@@ -38,10 +42,12 @@ def scan_sources():
             if not filename.endswith(".lean"):
                 continue
             path = Path(folder) / filename
+            rel = path.relative_to(ROOT)
             source = path.read_text(encoding="utf-8")
-            for match in FORBIDDEN.finditer(source):
+            pattern = CHALLENGE_FORBIDDEN if rel == Path("RegistryChallenge.lean") else FORBIDDEN
+            for match in pattern.finditer(source):
                 line = source.count("\n", 0, match.start()) + 1
-                violations.append(f"{path.relative_to(ROOT)}:{line}: {match.group()}")
+                violations.append(f"{rel}:{line}: {match.group()}")
     if violations:
         raise ValueError("Forbidden Lean source constructs:\n" + "\n".join(violations))
 

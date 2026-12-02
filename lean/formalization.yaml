@@ -1,0 +1,128 @@
+version: v0.4
+project:
+  name: Bresinsky's problem (1975) has an affirmative answer for three equal-step pairs
+  description: >-
+    For every symmetric 6-generated numerical semigroup H = <g_0, g_1, g_2, g_3, g_4, g_5>
+    whose minimal generators form three equal-step pairs g_1 - g_0 = g_3 - g_2 = g_5 - g_4 = delta > 0
+    (with no ordering assumption on {g_0, g_2, g_4} and no complete-intersection assumption on the
+    3-generated subsemigroups), this formalization proves unconditionally in Lean 4 from Lean's
+    three standard axioms alone (propext, Classical.choice, Quot.sound) with zero custom axioms
+    and zero sorry: (1) the sharp three-pair multiplicity bound M_3(H) <= 3 with equality attained;
+    (2) exact two-pair walk ceilings across all nine ordered stop types (<= 1 for the five
+    C-stopped types, sharp BB <= 2, sharp BA/AB <= 3, sharp AA <= 3, and sharp K_max(H) <= 3);
+    and (3) the uniform minimal presentation cardinality bound rho(H) <= 81 + 54 K_max(H) + 2 M_3(H) <= 249
+    and S_CS(6) <= 249.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AC
+  - math.CO
+  - math.NT
+  msc2020:
+  - 20M14
+  - 13D02
+  - 13H10
+sources:
+- title: Bresinsky's problem (1975) has an affirmative answer for three equal-step pairs
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24734407
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24734407
+  relationship: formalizes
+- title: 'Expanded Version of "Bresinsky''s problem (1975) has an affirmative answer for three equal-step pairs"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24734406
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24734406
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused v2.00 paper (10.5281/zenodo.24734407, 28 pp.) in Lean 4.35.0: all 55
+    declarations in BresinskyB.Paper.Statements (56 of 56 counted rows in CLAIM_MAP.tsv) are
+    proved unconditionally from Lean's three standard axioms alone (propext, Classical.choice,
+    Quot.sound) with zero sorry anywhere in the proof library, zero custom axioms, and zero
+    external mathematical or computer-checked hypotheses. The self-contained Mathlib-only Palomar
+    challenge (RegistryChallenge.lean) compares 5 declarations: the four headline declarations
+    (theorem_1_1_part1, theorem_1_1_part2, theorem_1_1_part3, theorem_1_1_main), including all six
+    sharpness/non-vacuity witness existentials (M_3 = 3, BB K = 2, BA K = 3, AB K = 3, AA K = 3,
+    K_max = 3), together with Redei's finite presentation existence theorem
+    (Bresinsky.exists_presentation_size) defining presentationNumber. All 51
+    supporting results, foundational bridges (Rosales presentation formula and Herzog 3-generator
+    theorem), and explicit semigroup witnesses are also proved unconditionally in
+    BresinskyB.Paper.Statements and checked by the 55-target comparator. Explicitly NOT formalized
+    in Lean: the four further extensions in Sections 8-11 of the background Expanded companion
+    (10.5281/zenodo.24734406, 102 pp.), and the three non-counted rows in CLAIM_MAP.tsv (second
+    part of Remark 1.2, Focused Section 8 summary of Expanded Sections 8-11, and open Conjecture
+    8.1). Posted v2.00 editions: Focused 28-page PDF (10.5281/zenodo.24734407, concept
+    10.5281/zenodo.24633644, Hexagon 2611.01489, PDF MD5 e6253abe47f039fd48788b0b548eb37d) and
+    Expanded 102-page PDF (10.5281/zenodo.24734406, concept 10.5281/zenodo.24633638, Hexagon
+    2611.01490, PDF MD5 ebdcbcae813e79bbfa3d375242023448).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any formalized statement of the Focused v2.00 paper (10.5281/zenodo.24734407; Sections
+    2-7 are identical in the background Expanded edition). The further extensions in Sections 8-11
+    of the background Expanded companion (10.5281/zenodo.24734406) and open Conjecture 8.1 are not
+    formalized.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent reviewer matched all 5 compared declarations (Theorem 1.1 Parts (1)-(3),
+    unified Theorem 1.1, and finite-presentation existence) against both posted v2.00 Zenodo PDFs
+    (Focused 10.5281/zenodo.24734407 MD5 e6253abe47f039fd48788b0b548eb37d, Expanded
+    10.5281/zenodo.24734406 MD5 ebdcbcae813e79bbfa3d375242023448), verified that the only library
+    edits relative to tag v2.00 are proof-term-only form adjustments in three definition files
+    (Bresinsky/GeneratorGraph.lean, BresinskyB/Defs/Core.lean, BresinskyB/Defs/Walks.lean) to
+    remove module-private tactic helper names for Lean 4.35 lake comparator, cold-built the Lean
+    4.35.0 project, ran the 55/55 axiom and source-policy audit, and ran the 5-target Palomar
+    registry comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and negative changed-definition
+    control). The 55-target release comparator (6-kernel paranoid) and whole-library kernel replay
+    (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) ran during packaging
+    on the byte-identical Lean tree; the reviewer checked their input hashes and log records.
+alignment:
+  namespace: BresinskyB.Paper
+  statements:
+  - source: Redei finite-presentation existence (underlies presentationNumber rho(H), Focused p. 4)
+    lean: Bresinsky.exists_presentation_size
+    module: RegistryChallenge
+    status: proved
+    note: Every finitely generated numerical semigroup presentation congruence admits a finite
+      generating relation set, defining presentationNumber.
+  - source: Theorem 1.1(1) sharp three-pair multiplicity M_3(H) <= 3 (Focused p. 4; Expanded p. 4)
+    lean: BresinskyB.Paper.theorem_1_1_part1
+    module: RegistryChallenge
+    status: proved
+    note: Proves M_3(H) <= 3 for every SixConstantStep semigroup and exhibits a witness with M_3 = 3.
+  - source: Theorem 1.1(2) two-pair walk ceilings across all 9 stop types and K_max(H) <= 3 (Focused p. 4; Expanded p. 4)
+    lean: BresinskyB.Paper.theorem_1_1_part2
+    module: RegistryChallenge
+    status: proved
+    note: Proves C-stops <= 1, BB <= 2, BA/AB <= 3, AA <= 3, K_max(H) <= 3, and exhibits attaining
+      witnesses for BB (K=2), BA (K=3), AB (K=3), AA (K=3), and K_max = 3.
+  - source: Theorem 1.1(3) global presentation bound rho(H) <= 81 + 54 K_max + 2 M_3 <= 249 (Focused p. 4; Expanded p. 4)
+    lean: BresinskyB.Paper.theorem_1_1_part3
+    module: RegistryChallenge
+    status: proved
+    note: Proves rho(H) <= 81 + 54 K_max(H) + 2 M_3(H) <= 249 and S_CS(6) <= 249 in ENat.
+  - source: Theorem 1.1 unified main theorem (Focused p. 4; Expanded p. 4)
+    lean: BresinskyB.Paper.theorem_1_1_main
+    module: RegistryChallenge
+    status: proved
+    note: Unified statement combining parts (1)-(3), S_CS(6) <= 249, and all six attaining witnesses.

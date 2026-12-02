@@ -161,12 +161,24 @@ inductive StopType where
 
 /-- The unique absent pair index `k ∈ Fin 3` for distinct occupied pairs `i, j ∈ Fin 3`. -/
 def absentPair (i j : Fin 3) : Fin 3 :=
-  if h : i = j then 0 else ⟨3 - i.val - j.val, by have := Fin.val_ne_of_ne h; omega⟩
+  if h : i = j then ⟨0, Nat.lt_of_le_of_lt (Nat.zero_le i.val) i.isLt⟩
+  else ⟨3 - i.val - j.val,
+    (Nat.eq_zero_or_pos i.val).elim
+      (fun hi0 =>
+        Eq.ndrec (motive := fun n => 3 - n - j.val < 3)
+          (Nat.sub_lt (Nat.lt_of_le_of_lt (Nat.zero_le j.val) j.isLt)
+            ((Nat.eq_zero_or_pos j.val).elim
+              (fun hj0 => False.elim (h (Fin.ext (hi0.trans hj0.symm))))
+              id))
+          hi0.symm)
+      (fun hipos =>
+        Nat.lt_of_le_of_lt (Nat.sub_le (3 - i.val) j.val)
+          (Nat.sub_lt (Nat.lt_of_le_of_lt (Nat.zero_le i.val) i.isLt) hipos))⟩
 
 /-- Lower stop predicates at `h₀ = h₁ - δ` for a walk in `twoPairSlot g i j`
 with absent pair `k` (`k ≠ i, k ≠ j`). -/
 def IsLowerStopA (H : AddSubmonoid ℕ) (g : Fin 6 → ℕ) (δ h₁ : ℕ) (k : Fin 3) : Prop :=
-  IntMem H ((h₁ : ℤ) - (δ : ℤ) - (g ⟨2 * k.val + 1, by omega⟩ : ℤ))
+  IntMem H ((h₁ : ℤ) - (δ : ℤ) - (g ⟨2 * k.val + 1, Nat.mul_le_mul_left 2 k.isLt⟩ : ℤ))
 
 def IsLowerStopC (H : AddSubmonoid ℕ) (g : Fin 6 → ℕ) (δ h₁ : ℕ) (i j k : Fin 3) : Prop :=
   ¬ IsLowerStopA H g δ h₁ k ∧
@@ -179,7 +191,7 @@ def IsLowerStopB (H : AddSubmonoid ℕ) (g : Fin 6 → ℕ) (δ h₁ : ℕ) (i j
 /-- Upper stop predicates at `h_{K+1} = h₁ + K * δ` for a walk in `twoPairSlot g i j`
 with absent pair `k` (`k ≠ i, k ≠ j`). -/
 def IsUpperStopA (H : AddSubmonoid ℕ) (g : Fin 6 → ℕ) (δ h₁ K : ℕ) (k : Fin 3) : Prop :=
-  IntMem H (((h₁ + K * δ : ℕ) : ℤ) - (g ⟨2 * k.val, by omega⟩ : ℤ))
+  IntMem H (((h₁ + K * δ : ℕ) : ℤ) - (g ⟨2 * k.val, Nat.lt_of_succ_lt (Nat.mul_le_mul_left 2 k.isLt)⟩ : ℤ))
 
 def IsUpperStopC (H : AddSubmonoid ℕ) (g : Fin 6 → ℕ) (δ h₁ K : ℕ) (i j k : Fin 3) : Prop :=
   ¬ IsUpperStopA H g δ h₁ K k ∧
