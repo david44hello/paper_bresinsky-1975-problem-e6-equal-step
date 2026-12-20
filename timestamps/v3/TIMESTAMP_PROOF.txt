@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-20 17:38:26 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 5a6fca1cfba511dc98e564e38cf663f9b4c694091980c77d5c1fb01ceec9f009
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-20 17:38:23 UTC (signed by DigiCert, serial 0x295B9567963CD6BE60B5252982EBE02B; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-20 17:38 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block hash 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -83,8 +83,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 5a6fca1cfba511dc98e564e38cf663f9b4c694091980c77d5c1fb01ceec9f009) at 2026-12-20 17:38:23 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf.tsr certifies Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf (SHA-256 b38a0f634a3692bb6c2ca6677f2d00f5ec7459f10791a3faf6d06325b2ddae7c) at 2026-12-20 17:38:23 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5a6fca1cfba511dc98e564e38cf663f9b4c694091980c77d5c1fb01ceec9f009) — Pending Bitcoin confirmation — submitted 2026-12-20 17:38 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf.ots certifies Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf (SHA-256 b38a0f634a3692bb6c2ca6677f2d00f5ec7459f10791a3faf6d06325b2ddae7c) — Pending Bitcoin confirmation — submitted 2026-12-20 17:38 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5a6fca1cfba511dc98e564e38cf663f9b4c694091980c77d5c1fb01ceec9f009) — Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f).
+- OpenTimestamps (.ots): Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf.ots certifies Goel_Bresinsky_problem_1975_e6_three_equal_step_pairs_v3.pdf (SHA-256 b38a0f634a3692bb6c2ca6677f2d00f5ec7459f10791a3faf6d06325b2ddae7c) — Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC (block 00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
