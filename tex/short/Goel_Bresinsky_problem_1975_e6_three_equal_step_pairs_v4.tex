@@ -46,30 +46,34 @@
 
 \usepackage{xurl}
 \urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 \thispagestyle{empty}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\fontsize{7.8}{9.2}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-11-30, 15:58 UTC} --- v1.02 / first public release (Zenodo / DataCite DOI \& Hexagon \href{https://hexagonmath.org/2611.01489}{2611.01489}): Registered \href{https://doi.org/10.5281/zenodo.24633645}{doi:10.5281/zenodo.24633645} (latest at \href{https://doi.org/10.5281/zenodo.24633644}{doi:10.5281/zenodo.24633644}).
-\item \textbf{2026-12-02, 00:43 UTC} --- v2.00 (Zenodo \href{https://doi.org/10.5281/zenodo.24734407}{doi:10.5281/zenodo.24734407} \& GitHub tag \texttt{v2.00}): Added full Lean~4 formalization (registry snapshot anchored on tag \texttt{v2.02}).
-\item \textbf{2026-12-20, 16:53 UTC} --- v3 (this version; Zenodo draft reserved; front-page wording standardized, mathematics and formalization unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25457785}{doi:10.5281/zenodo.25457785} and GitHub \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v3}
-\end{itemize}}
-\footnotetext[2]{\fnone}
-\footnotetext[3]{\raggedright These results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000062&version=1} (covering 5 presentation-size and Theorem~1.1 targets on tag \texttt{v2.02}). Lean source: \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.00/lean} Details: All 55 compared declarations (56 mapped rows) on tag \texttt{v2.00} prove Theorem~1.1 unconditionally from Lean's three standard axioms alone with zero custom axioms---covering symmetric six-generator numerical semigroups with three equal-step pairs, the two sharp bounds of three, the $\rho(H) \le 249$ ceiling, and an example with $\rho = 22$ (without claiming optimality of $249$)---while the 5-target Palomar registration is anchored separately to tag \texttt{v2.02}. The expanded companion~\cite{GoelBExp} lies outside this Lean formalization.\spacefactor=3000 }
-\setcounter{footnote}{3}
+\item \textbf{2026-11-30, 15:58 UTC} --- v1.02: \href{https://doi.org/10.5281/zenodo.24633645}{doi:10.5281/zenodo.24633645} (latest \href{https://doi.org/10.5281/zenodo.24633644}{24633644}) $\cdot$ \href{https://hexagonmath.org/2611.01489}{Hexagon 2611.01489}
+\item \textbf{2026-12-02, 00:43 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24734407}{doi:10.5281/zenodo.24734407} $\cdot$ \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-20, 17:38 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25457785}{doi:10.5281/zenodo.25457785} $\cdot$ \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 04:25 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551603}{doi:10.5281/zenodo.25551603} $\cdot$ \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further results~\cite{GoelBExp}: \url{https://hexagonmath.org/2611.01490}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000062} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000062&version=1} registers 5 selected statements, covering presentation-size existence and~Theorem~1.1, on tag \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.02/lean} ). All 55 checked statements (covering 56 mapped claims: Theorem~1.1, all supporting lemmas, propositions, corollaries, theorems, and explicit semigroup witnesses of~Sections~2--7, and the foundational Rosales and Herzog theorems) are proved unconditionally using only Lean's three standard axioms (open~Conjecture~8.1 and the companion expanded paper~\cite{GoelBExp} lie outside this formalization).}
+}
+\setcounter{footnote}{2}
 
 \vspace{-10pt}
 \begin{center}
-\footnotesize \href{https://doi.org/10.5281/zenodo.24633645}{First version: November 30, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24633645}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/ZPETN.DPRRZ}{mathpreprints.org/ZPETN.DPRRZ}
 \end{center}
 \vspace{-6pt}
 
 \begin{abstract}
 A numerical semigroup $H = \langle g_0, \dots, g_{e-1} \rangle \subseteq \N$ of embedding dimension $e$ is \emph{symmetric} if its Frobenius number $F = F(H)$ (the largest integer not in $H$) satisfies $z \in H \iff F - z \notin H$ for every integer $z \in \Z$---equivalently, the monomial curve ring $\kk[H] = \kk[t^{g_0}, \dots, t^{g_{e-1}}]$ is Gorenstein. Bresinsky (1975) proved that the minimal presentation cardinality $\rho(H)$ (the fewest equations between sums of generators from which all other equations follow) is at most $5$ for all symmetric $4$-generated numerical semigroups and asked whether $S(e) := \sup\{\rho(H) : H \text{ symmetric},\; \edim(H) = e\}$ is finite for every $e$. In companion papers, we showed that the answer is affirmative for $e = 5$ ($S(5) \le 60$ proved without a computer; $S(5) \le 41$ with a computer check) and negative for every $e \ge 8$ ($S(e) = \infty$), leaving only $e \in \{6, 7\}$ open.
 
-The $e = 8$ family with unbounded $\rho$ consists of four generator pairs sharing a common positive difference $\delta$, raising the question of whether three equal-step pairs already produce unbounded presentations in embedding dimension $e = 6$. We prove by a self-contained, computer-free argument that they do not: every symmetric $6$-generated numerical semigroup whose minimal generators form three equal-step pairs $g_1 - g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$ satisfies $\rho(H) \le 249$ (the bound is probably far from sharp: the largest value we have found is $22$). A \emph{Betti element} is an element $h \in H$ at which a new relation is needed, meaning that the generators usable in factorizations of $h$ fall into disconnected groups. Using a three-dimensional box-partition duality between the submonoids generated by $g_1, g_3, g_5$ and by $g_0, g_2, g_4$, we establish two sharp structural bounds: at most $3$ Betti elements split into all three pairs, and every contiguous run $h, h + \delta, h + 2\delta, \dots$ of Betti elements splitting into the same two pairs has length at most $3$. All other contributions to $\rho(H)$ are bounded by a fixed constant plus a count in terms of these runs, yielding $\rho(H) \le 249$.\footnotemark[2] These results are verified in Lean.\footnotemark[3]
+The $e = 8$ family with unbounded $\rho$ consists of four generator pairs sharing a common positive difference $\delta$, raising the question of whether three equal-step pairs already produce unbounded presentations in embedding dimension $e = 6$. We prove by a self-contained, computer-free argument that they do not: every symmetric $6$-generated numerical semigroup whose minimal generators form three equal-step pairs $g_1 - g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$ satisfies $\rho(H) \le 249$ (the bound is probably far from sharp: the largest value we have found is $22$). A \emph{Betti element} is an element $h \in H$ at which a new relation is needed, meaning that the generators usable in factorizations of $h$ fall into disconnected groups. Using a three-dimensional box-partition duality between the submonoids generated by $g_1, g_3, g_5$ and by $g_0, g_2, g_4$, we establish two sharp structural bounds: at most $3$ Betti elements split into all three pairs, and every contiguous run $h, h + \delta, h + 2\delta, \dots$ of Betti elements splitting into the same two pairs has length at most $3$. All other contributions to $\rho(H)$ are bounded by a fixed constant plus a count in terms of these runs, yielding $\rho(H) \le 249$.\hspace{0.2em}\footnotemark[2]
 \end{abstract}
 
 \section{Introduction}
@@ -973,7 +977,7 @@ g_1 - D g_0 = g_3 - g_2 = g_5 - g_4 > 0 \qquad\text{or}\qquad g_1 - g_0 = g_3 - 
 Determining whether global minimal presentation cardinality $\rho(H)$ stays uniformly bounded under a single four-sum relation $g_0 + g_3 = g_1 + g_2$ with arbitrary $g_4, g_5$ (where higher-degree exterior relations replace the single-step identities $g_5 - g_4 = \delta$), and settling unrestricted $e = 6$ and $e = 7$ (where three pairs plus one generator first reintroduce a $4$-generated submonoid) remain the central open problems in Bresinsky's question.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{1pt}
