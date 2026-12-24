@@ -3,7 +3,7 @@
 \usepackage[margin=0.95in]{geometry}
 \usepackage{enumitem,needspace}
 \setlist{itemsep=1.5pt, topsep=3pt, parsep=0pt}
-\renewcommand{\topfraction}{0.88}
+\renewcommand{\topfraction}{0.95}
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.08}
 \renewcommand{\floatpagefraction}{0.55}
@@ -42,35 +42,47 @@
 
 \title[Expanded Version: Bresinsky's problem (1975) for three equal-step pairs]{Expanded Version of ``Bresinsky's problem (1975) has an affirmative answer for three equal-step pairs''}
 \author{Dave Goel}
-\gdef\fnone{\raggedright Theorem~\ref{thm:main} is proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.00/lean}\spacefactor=3000 }
 
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 
-\maketitle\footnotetext[1]{\fnone}
-
-\vspace{-10pt}
+\maketitle
+\thispagestyle{empty}
+\vspace{-26pt}
 \begin{center}
-\footnotesize First version: November 30, 2026. This version (2.00): December 1, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.24633639}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DTJMF.RSSJK}{mathpreprints.org/DTJMF.RSSJK}
 \end{center}
 \vspace{-4pt}
 \begin{center}
 \footnotesize\textbf{NOTE:} This is an expanded version of the more focused article~\cite{GoelBFocused}: \url{https://hexagonmath.org/2611.01489}
 \end{center}
-\vspace{-4pt}
+\vspace{-12pt}
 
 \begin{abstract}
 A numerical semigroup $H = \langle g_0, \dots, g_{e-1} \rangle \subseteq \N$ of embedding dimension $e$ is \emph{symmetric} if its Frobenius number $F = F(H)$ (the largest integer not in $H$) satisfies $z \in H \iff F - z \notin H$ for every integer $z \in \Z$---equivalently, over any field $\kk$, the semigroup ring $\kk[H] = \kk[t^{g_0}, \dots, t^{g_{e-1}}]$ is Gorenstein. Bresinsky (1975) proved that the minimal presentation cardinality $\rho(H)$ (the fewest equations between sums of generators from which all other equations follow) is at most $5$ for all symmetric $4$-generated numerical semigroups and asked whether $S(e) := \sup\{\rho(H) : H \text{ symmetric},\; \edim(H) = e\}$ is finite for every $e$. In companion papers, we showed that the answer is affirmative for $e = 5$ ($S(5) \le 60$ proved without a computer; $S(5) \le 41$ with a computer check) and negative for every $e \ge 8$ ($S(e) = \infty$), leaving only $e \in \{6, 7\}$ open.
 
 In $e = 8$, our family with unbounded $\rho$ consists of four generator pairs sharing a common positive difference $\delta$, raising the question of whether three equal-step pairs already produce unbounded presentations in embedding dimension $e = 6$. We prove without computer assistance (here and in the focused version) that they do not: every symmetric $6$-generated numerical semigroup with $g_1 - g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$ satisfies $\rho(H) \le 249$ (whereas the largest value we have found is $22$). Call $h \in H$ a \emph{Betti element} when a new relation is needed there, meaning that the generators usable in factorizations of $h$ split into two or more connected components in its Rosales graph (where two usable generators are joined if they appear together in a factorization of $h$). We prove two sharp bounds: at most $3$ \emph{three-pair Betti elements} have all three matched pairs $\{g_0, g_1\}, \{g_2, g_3\}, \{g_4, g_5\}$ as separate components of their Rosales graph, and every contiguous step-$\delta$ run $h, h + \delta, h + 2\delta, \dots$ of elements whose Rosales graphs each have the same two matched pairs as their only components has \emph{run length} at most $3$.
 
-Beyond the focused version, this expanded version proves four computer-free extensions for symmetric $6$-generated numerical semigroups. First, if two pairs share step $\delta > 0$ and the third satisfies $q g_5 - p g_4 = \delta$, where $p, q$ are the $5$-generator gcds omitting $g_4, g_5$ respectively, then $\gcd(p, q) = 1$, and dividing $g_0, \dots, g_3$ by $p q$, $g_4$ by $q$, and $g_5$ by $p$ reduces to the equal-step theorem (or embedding dimension $4$--$5$), keeping $\rho(H) \le 249$ independently of $p, q$. Second and third, weighting one lower or upper generator ($g_1 - D g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$ or $g_1 - g_0 = g_3 - g_2 = D g_5 - g_4 = \delta > 0$, $D \ge 1$) yields $\rho(H) \le 37 D + 336$ and $\rho(H) \le 36 D + 333$, respectively, each with $D$-independent caps of at most $8$ three-pair Betti elements and run length at most $4$. Fourth, under symmetry and $g_1 - g_0 = g_3 - g_2 = \delta > 0$ (equivalently $g_0 + g_3 = g_1 + g_2$) with $g_4, g_5$ arbitrary, at most $72$ Betti elements have $\{g_0, g_1\}$ and $\{g_2, g_3\}$ as separate Rosales-graph components (at most $64$ using only $g_0, \dots, g_3$), at most $91$ occur across both equal-difference pairings $(\{g_0, g_1\}, \{g_2, g_3\})$ and $(\{g_0, g_2\}, \{g_1, g_3\})$ (allowing extra components on $\{g_4, g_5\}$), and at most $92$ including the third pairing $(\{g_0, g_3\}, \{g_1, g_2\})$ (which adds at most $g_0 + g_3$); moreover, every straight, pure step-$\delta$ run with unique pair representations has length at most $4$ (versus $5$ without symmetry), while bounding all of $\rho(H)$ remains open. The equal-step theorem (Theorem 1.1) is verified in Lean.\footnotemark[1]
+Beyond the focused version, this expanded version proves four computer-free extensions for symmetric $6$-generated numerical semigroups. First, if two pairs share step $\delta > 0$ and the third satisfies $q g_5 - p g_4 = \delta$, where $p, q$ are the $5$-generator gcds omitting $g_4, g_5$ respectively, then $\gcd(p, q) = 1$, and dividing $g_0, \dots, g_3$ by $p q$, $g_4$ by $q$, and $g_5$ by $p$ reduces to the equal-step theorem (or embedding dimension $4$--$5$), keeping $\rho(H) \le 249$ independently of $p, q$. Second and third, weighting one lower or upper generator ($g_1 - D g_0 = g_3 - g_2 = g_5 - g_4 = \delta > 0$ or $g_1 - g_0 = g_3 - g_2 = D g_5 - g_4 = \delta > 0$, $D \ge 1$) yields $\rho(H) \le 37 D + 336$ and $\rho(H) \le 36 D + 333$, respectively, each with $D$-independent caps of at most $8$ three-pair Betti elements and run length at most $4$. Fourth, under symmetry and $g_1 - g_0 = g_3 - g_2 = \delta > 0$ (equivalently $g_0 + g_3 = g_1 + g_2$) with $g_4, g_5$ arbitrary, at most $72$ Betti elements have $\{g_0, g_1\}$ and $\{g_2, g_3\}$ as separate Rosales-graph components (at most $64$ using only $g_0, \dots, g_3$), at most $91$ occur across both equal-difference pairings $(\{g_0, g_1\}, \{g_2, g_3\})$ and $(\{g_0, g_2\}, \{g_1, g_3\})$ (allowing extra components on $\{g_4, g_5\}$), and at most $92$ including the third pairing $(\{g_0, g_3\}, \{g_1, g_2\})$ (which adds at most $g_0 + g_3$); moreover, every straight, pure step-$\delta$ run with unique pair representations has length at most $4$ (versus $5$ without symmetry), while bounding all of $\rho(H)$ remains open.\footnotemark[2]
 \end{abstract}
+{\renewcommand{\footnotesize}{\fontsize{5.5}{6.2}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-30, 15:57 UTC} --- v1.03: \href{https://doi.org/10.5281/zenodo.24633639}{doi:10.5281/zenodo.24633639} (latest \href{https://doi.org/10.5281/zenodo.24633638}{24633638}) $\cdot$ \href{https://hexagonmath.org/2611.01490}{Hexagon 2611.01490}
+\item \textbf{2026-12-02, 00:43 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24734406}{doi:10.5281/zenodo.24734406}
+\item \textbf{2026-12-24, 01:05 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25585147}{doi:10.5281/zenodo.25585147} $\cdot$ \href{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/expanded-v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000062} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000062&version=1} registers 5 selected statements, covering presentation-size existence and~Theorem~1.1, on tag \url{https://github.com/david44hello/paper_bresinsky-1975-problem-e6-equal-step/tree/v2.02/lean} ). All 55 checked statements (covering 56 mapped claims: Theorem~1.1, all supporting lemmas, propositions, corollaries, theorems, and explicit semigroup witnesses of~Sections~2--7, and the foundational Rosales and Herzog theorems) are proved unconditionally using only Lean's three standard axioms. All additional expanded-edition results (Sections~8--11 on simultaneous exterior divisor reduction, the lower- and upper-weighted step families, and the general single four-sum bounds) and open~Conjecture~12.1 are not formalized in Lean.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 
-Let $H = \langle g_0, \dots, g_{e-1} \rangle \subseteq \N$ be the set of all sums $a_0 g_0 + \dots + a_{e-1} g_{e-1}$ with integers $a_i \ge 0$ (for example, $\langle 3, 5 \rangle = \{0, 3, 5, 6, 8, 9, 10, \dots\}$). It is a \emph{numerical semigroup} of \emph{embedding dimension} $\edim(H) = e$ when $g_0, \dots, g_{e-1}$ are distinct positive integers with $\gcd(g_0, \dots, g_{e-1}) = 1$ and no generator is a nonnegative integer combination of the others. A \emph{relation} of $H$ is an equality $\sum a_i g_i = \sum b_i g_i$ with nonnegative integers $a_i, b_i$; let $\rho(H)$ denote the cardinality of a minimal presentation of $H$---the fewest relations from which all other relations follow (equivalently, over any field $\kk$, the minimum number of binomial generators of the defining toric ideal of the affine monomial curve ring $\kk[H] = \kk[t^{g_0}, \dots, t^{g_{e-1}}]$). The semigroup $H$ is \emph{symmetric} if its Frobenius number $F(H) := \max(\Z \setminus H)$ satisfies $z \in H \iff F(H) - z \notin H$ for every $z \in \Z$, which by Kunz's theorem~\cite{K70} holds if and only if $\kk[H]$ is Gorenstein.
-
 \input{figures/fig_b_survey.tex}
+
+Let $H = \langle g_0, \dots, g_{e-1} \rangle \subseteq \N$ be the set of all sums $a_0 g_0 + \dots + a_{e-1} g_{e-1}$ with integers $a_i \ge 0$ (for example, $\langle 3, 5 \rangle = \{0, 3, 5, 6, 8, 9, 10, \dots\}$). It is a \emph{numerical semigroup} of \emph{embedding dimension} $\edim(H) = e$ when $g_0, \dots, g_{e-1}$ are distinct positive integers with $\gcd(g_0, \dots, g_{e-1}) = 1$ and no generator is a nonnegative integer combination of the others. A \emph{relation} of $H$ is an equality $\sum a_i g_i = \sum b_i g_i$ with nonnegative integers $a_i, b_i$; let $\rho(H)$ denote the cardinality of a minimal presentation of $H$---the fewest relations from which all other relations follow (equivalently, over any field $\kk$, the minimum number of binomial generators of the defining toric ideal of the affine monomial curve ring $\kk[H] = \kk[t^{g_0}, \dots, t^{g_{e-1}}]$). The semigroup $H$ is \emph{symmetric} if its Frobenius number $F(H) := \max(\Z \setminus H)$ satisfies $z \in H \iff F(H) - z \notin H$ for every $z \in \Z$, which by Kunz's theorem~\cite{K70} holds if and only if $\kk[H]$ is Gorenstein.
 
 In 1975, Henrik Bresinsky~\cite{B75a,B75b} posed \emph{Bresinsky's problem}~\cite{B75a} (highlighted as Problem~17 in Moscariello and Sammartano's open-problems survey~\cite{MS25b}, where it is described as ``arguably the oldest open problem in the theory of numerical semigroups''): is
 \[
@@ -181,7 +193,7 @@ g_1 - D g_0 = g_3 - g_2 = g_5 - g_4 > 0 \qquad\text{or}\qquad g_1 - g_0 = g_3 - 
 Beyond paired slots, extending the paired-slot degree bounds of Theorem~\ref{thm:general_4sum} (at most $64$ pure degrees, $72$ total degrees in one pairing, $91$ across two pairings, and $92$ across all three pairings) to the remaining singleton-free Rosales-graph partitions under a single four-sum relation $g_0 + g_3 = g_1 + g_2$, and settling unrestricted $e = 6$ and $e = 7$ (where three equal-step pairs plus a seventh generator first reintroduce a $4$-generated submonoid on the upper generators, like $\langle g_1, g_3, g_5, g_7 \rangle$ at $e = 8$) stand as the central open challenges of Bresinsky's problem.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \small\raggedright\setlength{\itemsep}{1pt}
